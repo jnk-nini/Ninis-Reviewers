@@ -1,0 +1,28 @@
+/* ---------- one-hand use: actions sit on the right, within thumb reach ---------- */
+.row.end{justify-content:flex-end}
+.res .row.end{width:100%}
+.qacts{justify-content:flex-end}
+.filters .tools.end{justify-content:flex-end}
+#recallHint{display:block;margin-top:-4px}
+.fb{--fbbg:transparent}.fb.ok{--fbbg:var(--ok-soft)}.fb.no{--fbbg:var(--bad-soft)}.fb.saved{--fbbg:var(--pri-soft)}
+.fb .qacts{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;margin:14px -8px -6px;padding:8px;border-radius:14px;background:linear-gradient(var(--fbbg),var(--fbbg)),var(--card)}
+@media (max-width:640px){#nextBtn,#lNext{min-height:54px;min-width:60%;justify-content:center;font-size:1.05rem}}
+@media (min-width:860px){.fb .qacts{bottom:12px}}
+.tog.sm{min-height:36px;padding:4px 12px 4px 6px;font-size:.85rem}
+.tog.sm .sw{width:32px;height:18px}.tog.sm .sw::after{width:12px;height:12px}.tog.sm[aria-pressed="true"] .sw::after{left:17px}
+
+/* ---------- read aloud ---------- */
+.ttsbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;max-width:470px;margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 10px 30px rgba(20,48,79,.22)}
+.ttsbar[hidden],.ttsbar .ib[hidden]{display:none}
+.ttsbar .tl{flex:1;min-width:0;font-weight:800;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.ttsbar .ib{width:44px;height:44px;border-radius:50%;font-size:16px}
+.ttsbar .ib.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);width:50px;height:50px;font-size:18px}
+.ttsbar #ttsSpd{width:auto;min-width:44px;padding:0 8px;border-radius:999px;font-size:.82rem;font-weight:900}
+@media (min-width:860px){.ttsbar{bottom:16px;right:24px}}
+body.tts-on{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body.tts-on .stickybar{bottom:calc(146px + env(safe-area-inset-bottom))}
+body.tts-on .fb .qacts{bottom:calc(150px + env(safe-area-inset-bottom))}
+@media (min-width:860px){body.tts-on{padding-bottom:96px}body.tts-on .stickybar{bottom:76px}body.tts-on .fb .qacts{bottom:80px}}
+.speaking{outline:3px solid var(--pri);outline-offset:3px}
+.sec,.kps li,.gi{scroll-margin-top:84px}
+.no-tts .tts,.no-tts [data-act="audio"]{display:none!important}

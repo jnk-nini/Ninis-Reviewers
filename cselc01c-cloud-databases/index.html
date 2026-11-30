@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CSELC01C Cloud Databases Reviewer</title>
-<meta name="description" content="Reviewer for Cloud Databases and Data Services Volume 1 & 2 (CSELC01C - Cloud Computing Development): notes, active recall, prof-style quizzes with clues. Works offline.">
+<meta name="description" content="Reviewer for Cloud Databases and Data Services Volume 1 & 2 (CSELC01C - Cloud Computing Development): notes, quick review per lesson, active recall, prof-style quizzes with clues. Works offline.">
 <meta name="theme-color" content="#EAF4FD" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1A2B" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,20 +17,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="bar-in">
   <button class="logo" data-go="home" aria-label="Go to home">
     <span class="m" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path fill="currentColor" d="M24.5 13.2A8 8 0 0 0 9.3 11a6.5 6.5 0 0 0 .7 13h14a5.5 5.5 0 0 0 .5-10.8z"/></svg></span>
-    <span class="lt"><b>Cloud DB Reviewer</b><small>CSELC01C · Vol 1 &amp; 2</small></span>
+    <span class="lt"><b>Cloud DB Reviewer</b><small>CSELC01C &#xB7; Vol 1 &amp; 2</small></span>
   </button>
   <nav class="topnav" aria-label="Main">
     <button data-go="home">Home</button><button data-go="notes">Review</button><button data-go="practice">Practice</button><button data-go="traps">Prof's traps</button><button data-go="gloss">Glossary</button>
   </nav>
   <span class="sp"></span>
-  <span class="off" id="offPill" hidden title="All files are saved on this device">✓ Offline ready</span>
-  <button class="ib" id="thmBtn" aria-label="Switch light or dark mode">🌙</button>
+  <span class="off" id="offPill" hidden title="All files are saved on this device">&#x2713; Offline ready</span>
+  <button class="ib" id="thmBtn" aria-label="Switch light or dark mode">&#x1F319;</button>
 </div></header>
 
 <noscript><p style="padding:16px">Please enable JavaScript to use the reviewer.</p></noscript>
@@ -41,99 +42,107 @@
 <section id="v-home">
   <div class="hero">
     <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="eyebrow">CSELC01C · Cloud Computing Development</p>
+    <p class="eyebrow">CSELC01C &#xB7; Cloud Computing Development</p>
     <h1>Cloud Databases &amp; Data Services</h1>
     <p class="lead">Everything from <b>Volume 1</b> and <b>Volume 2</b>, in the slides' own words. Read it, recall it, then test yourself the way the prof tests.</p>
-    <div class="row"><button class="btn pri big" data-go="notes">📘 Start reviewing</button><button class="btn big" data-act="exam">📝 Take a mock exam</button></div>
+    <button class="btn pri big" id="heroBtn">&#x1F4D8; Start reviewing</button>
   </div>
 
   <div class="ttl"><h2>Your 3-step plan</h2><span>Go in order. Small steps, no overload.</span></div>
   <ol class="plan">
-    <li><b>1 · Read</b><span>Open the Reviewer one topic at a time. Turn on <em>Recall mode</em> to hide key words and say them before tapping.</span></li>
-    <li><b>2 · Recall</b><span>Flashcards and List recall pull the facts out of your memory. That's what makes them stick.</span></li>
-    <li><b>3 · Test</b><span>Drills give instant feedback. The mock exam copies the prof: missing-word choices, “Not in the choices”, true or false.</span></li>
+    <li><b>1 &#xB7; Read</b><span>Open <em>Review</em> one lesson at a time. Tap <em>Got it</em> at the end of each section to move to the next.</span></li>
+    <li><b>2 &#xB7; Quick review</b><span>Every lesson has a one-page summary of its key points and a summary quiz that checks each point.</span></li>
+    <li><b>3 &#xB7; Test</b><span>Drills, flashcards, list recall and the mock exam are in <em>Practice</em>. Every question has a clue.</span></li>
   </ol>
 
-  <div class="ttl"><h2>Study tools</h2></div>
-  <div class="tiles" id="tiles"></div>
-
-  <div class="ttl"><h2>Exam readiness</h2><span>An item counts once you get it right twice</span></div>
+  <div class="ttl"><h2>Your lessons</h2><span>Tap a lesson for its quick review</span></div>
   <div class="prog-card card">
     <div class="ring" id="ring" style="--p:0"><div><b id="ringPct">0%</b><small>READY</small></div></div>
-    <div class="mast" id="mast"></div>
+    <div class="ready-txt"><b>Exam readiness</b><span class="muted small">An item counts once you get it right twice.</span></div>
   </div>
-  <div class="row center" style="margin-top:10px"><button class="btn ghost sm" id="resetBtn">Reset my progress</button></div>
-  <footer class="foot">No sign-up. Works online and offline (add it to your home screen). Progress is saved only on this device.</footer>
+  <div class="lessons" id="mast"></div>
+  <footer class="foot">No sign-up. Works online and offline (add it to your home screen). Progress is saved only on this device. &#x1F50A; Read aloud uses your device's built-in voice.<br>&#x1F4A1; Memory aids, study tips and clues are study helpers, <b>not from the PDFs</b>. Everything else follows the slides.<br><button class="btn ghost sm" id="resetBtn" style="margin-top:10px">Reset my progress</button></footer>
 </section>
 
 <!-- NOTES / REVIEWER -->
 <section id="v-notes" hidden>
-  <div class="ttl"><h2>📘 Reviewer</h2><span id="notesSub"></span></div>
+  <div class="seg" role="tablist"><button data-go="notes" class="on">&#x1F4D8; Full notes</button><button data-go="sum">&#x26A1; Quick review</button></div>
+  <div class="ttl"><h2>&#x1F4D8; Reviewer</h2><span id="notesSub"></span></div>
   <div class="filters card">
     <div class="pills scroll" id="nFilter" role="group" aria-label="Choose lessons"></div>
-    <div class="row tools">
-      <button class="tog" id="recallTog" aria-pressed="false"><span class="sw" aria-hidden="true"></span>🙈 Recall mode</button>
-      <span class="muted small" id="recallHint">Hides key words. Say the word, then tap to check.</span>
-      <span class="sp"></span>
-      <button class="btn sm ghost" id="expandAll">Open all</button><button class="btn sm ghost" id="collapseAll">Close all</button>
+    <div class="row tools end">
+      <button class="tog" id="recallTog" aria-pressed="false"><span class="sw" aria-hidden="true"></span>&#x1F648; Recall mode</button>
+      <button class="tog" id="expTog" aria-pressed="false"><span class="sw" aria-hidden="true"></span>&#x1F4D6; Expand all</button>
+      <button class="btn pri tts" id="nListen">&#x1F50A; Listen</button>
     </div>
+    <span class="muted small" id="recallHint">Recall mode hides key words: say the word, then tap to check. &#x1F50A; Listen reads the notes aloud, so you can review while doing something else.</span>
   </div>
   <div id="notesList"></div>
 </section>
 
+<!-- QUICK REVIEW (lesson summary) -->
+<section id="v-sum" hidden>
+  <div class="seg" role="tablist"><button data-go="notes">&#x1F4D8; Full notes</button><button data-go="sum" class="on">&#x26A1; Quick review</button></div>
+  <div class="ttl"><h2>&#x26A1; Quick review</h2><span>The key points of one lesson on one page</span></div>
+  <div class="pills scroll" id="sumTabs" role="group" aria-label="Choose a lesson"></div>
+  <div id="sumBody"></div>
+  <div class="stickybar"><button class="btn pri big full" id="sumQuizBtn">&#x26A1; Take the summary quiz</button></div>
+</section>
+
 <!-- TRAPS -->
 <section id="v-traps" hidden>
-  <div class="ttl"><h2>⚠️ Prof's traps</h2><span>How he tricks students, and how not to fall for it</span></div>
+  <div class="ttl"><h2>&#x26A0;&#xFE0F; Prof's traps</h2><span>How he tricks students, and how not to fall for it</span></div>
   <div class="pills scroll" id="trapTabs" role="tablist"></div>
   <div id="trapBody"></div>
 </section>
 
 <!-- GLOSSARY -->
 <section id="v-gloss" hidden>
-  <div class="ttl"><h2>📚 Glossary</h2><span id="glCount"></span></div>
-  <input class="search" id="glSearch" type="search" placeholder="Search a term or meaning…" aria-label="Search the glossary" autocomplete="off">
+  <div class="ttl"><h2>&#x1F4DA; Glossary</h2><span id="glCount"></span></div>
+  <input class="search" id="glSearch" type="search" placeholder="Search a term or meaning&#x2026;" aria-label="Search the glossary" autocomplete="off">
   <div class="pills scroll" id="glTopics" style="margin-top:10px"></div>
+  <div class="row end tts" style="margin-top:10px"><button class="btn sm" id="glListen">&#x1F50A; Listen to these terms</button></div>
   <div class="gl" id="glList"></div>
 </section>
 
 <!-- PRACTICE HUB -->
 <section id="v-practice" hidden>
-  <div class="ttl"><h2>🎯 Practice</h2><span>Pick how you want to practice</span></div>
-  <div class="tiles" id="pTiles"></div>
+  <div class="ttl"><h2>&#x1F3AF; Practice</h2><span>Pick how you want to practice</span></div>
+  <div id="pTiles"></div>
 </section>
 
 <!-- SETUP -->
 <section id="v-setup" hidden>
   <div class="ttl"><h2 id="setupTitle">Setup</h2><span id="setupSub"></span></div>
   <div class="panel card">
-    <div id="fmtBox"><h3>1 · Question types <small class="muted">(pick one or more)</small></h3>
+    <div id="fmtBox"><h3>Question types</h3>
       <div class="pills" id="presetPills"></div>
-      <div class="fmts" id="fmts"></div></div>
-    <div id="flashBox" hidden><h3>1 · Card direction</h3><div class="pills" id="dirPills"></div>
+      <details class="more"><summary>Choose specific types</summary><div class="fmts" id="fmts"></div></details></div>
+    <div id="flashBox" hidden><h3>Card direction</h3><div class="pills" id="dirPills"></div>
       <label class="chk"><input type="checkbox" id="typeFirst"> Type my answer before flipping (stronger recall)</label></div>
-    <div><h3><span id="lblTopics">2</span> · Lessons</h3><div class="pills" id="topicPills"></div></div>
-    <div><h3><span id="lblCount">3</span> · How many items? <small class="muted" id="availNote"></small></h3>
-      <div class="pills" id="countPills"></div>
-      <div class="row" style="margin-top:10px"><label class="muted" for="countIn">or type a number:</label><input id="countIn" class="num" type="number" min="1" value="20" inputmode="numeric"></div></div>
-    <div id="optBox"><h3>Options</h3>
-      <label class="chk"><input type="checkbox" id="optNitc" checked> Include <b>“Not in the choices”</b> like the prof</label>
+    <div><h3>Lessons</h3><div class="pills" id="topicPills"></div></div>
+    <div><h3>How many? <small class="muted" id="availNote"></small></h3><div class="pills" id="countPills"></div></div>
+    <details class="more" id="optBox"><summary>More options</summary>
+      <label class="chk"><input type="checkbox" id="optNitc" checked> Include <b>&#x201C;Not in the choices&#x201D;</b> like the prof</label>
       <label class="chk"><input type="checkbox" id="optStrict"> Strict spelling &amp; capitalization for typed answers</label>
-      <label class="chk" id="timerRow"><input type="checkbox" id="optTimer"> Show a timer (1 minute per item)</label></div>
-    <div class="note">💡 Every question has a <b>clue</b>. Using it gives half points, so try first.</div>
-    <div class="row"><button class="btn pri big" id="startBtn">Start ▶</button><button class="btn ghost" data-go="practice">Back</button></div>
+      <label class="chk" id="timerRow"><input type="checkbox" id="optTimer"> Show a timer (1 minute per item)</label></details>
+    <div id="audioBox" hidden><h3>Thinking time <small class="muted">(pause before the answer is read)</small></h3><div class="pills" id="gapPills"></div></div>
+    <label class="chk tts" id="ttsRow"><input type="checkbox" id="optTts"> &#x1F50A; Read questions aloud automatically</label>
+    <div class="note">&#x1F4A1; Every question has a <b>clue</b> (a study helper, not from the PDFs). Using it gives half points, so try first.</div>
+    <button class="btn pri big full" id="startBtn">Start &#x25B6;</button>
   </div>
 </section>
 
 <!-- QUIZ -->
 <section id="v-quiz" hidden>
-  <div class="qtop"><button class="ib quitbtn" id="quitBtn" aria-label="Quit">✕</button><div class="prog" role="progressbar" aria-label="Progress"><i id="progFill"></i></div><b id="qCount" class="nowrap">1 / 10</b></div>
-  <div class="stats"><span class="stat" id="sMode"></span><span class="stat" id="sScore">⭐ 0 pts</span><span class="stat" id="sTimer" hidden>⏱ 0:00</span></div>
+  <div class="qtop"><button class="ib quitbtn" id="quitBtn" aria-label="Quit">&#x2715;</button><div class="prog" role="progressbar" aria-label="Progress"><i id="progFill"></i></div><b id="qCount" class="nowrap">1 / 10</b></div>
+  <div class="stats"><span class="stat" id="sMode"></span><span class="stat" id="sScore">&#x2B50; 0 pts</span><span class="stat" id="sTimer" hidden>&#x23F1; 0:00</span><span class="sp"></span><button class="tog sm tts" id="ttsAuto" aria-pressed="false"><span class="sw" aria-hidden="true"></span>&#x1F50A; Read aloud</button></div>
   <div class="qcard card" id="qcard">
     <div class="qmeta" id="qmeta"></div>
     <div class="qtext" id="qtext"></div>
     <div id="qans"></div><div id="qclue"></div><div id="qfb" aria-live="polite"></div>
   </div>
-  <p class="kbd muted small">Keyboard: A–D or 1–4 to choose · T / F · Enter for next</p>
+  <p class="kbd muted small">Keyboard: A&#x2013;D or 1&#x2013;4 to choose &#xB7; T / F &#xB7; Enter for next</p>
 </section>
 
 <!-- RESULTS -->
@@ -142,35 +151,50 @@
     <div class="bigscore" id="rPct">0%</div>
     <h2 id="rMsg"></h2>
     <div class="rstats" id="rStats"></div>
-    <div class="row center">
-      <button class="btn pri" id="redoWrong">Practice my mistakes</button>
+    <div class="row end">
       <button class="btn" id="againBtn">New set</button>
-      <button class="btn ghost" data-go="home">Home</button>
+      <button class="btn pri" id="redoWrong">Practice my mistakes</button>
     </div>
   </div>
+  <div id="sumRes"></div>
   <div class="ttl" id="revTtl"><h2>Review your mistakes</h2><span>Read these once more before the exam</span></div>
   <div class="review" id="review"></div>
 </section>
 
 <!-- FLASHCARDS -->
 <section id="v-flash" hidden>
-  <div class="qtop"><button class="ib" data-go="practice" aria-label="Back">✕</button><div class="prog"><i id="fProg"></i></div><b id="fCount" class="nowrap">1 / 10</b></div>
+  <div class="qtop"><button class="ib" data-go="practice" aria-label="Back">&#x2715;</button><div class="prog"><i id="fProg"></i></div><b id="fCount" class="nowrap">1 / 10</b></div>
   <div id="fArea"></div>
 </section>
 
 <!-- LIST RECALL -->
 <section id="v-list" hidden>
-  <div class="qtop"><button class="ib" data-go="practice" aria-label="Back">✕</button><div class="prog"><i id="lProg"></i></div><b id="lCount" class="nowrap">1 / 5</b></div>
+  <div class="qtop"><button class="ib" data-go="practice" aria-label="Back">&#x2715;</button><div class="prog"><i id="lProg"></i></div><b id="lCount" class="nowrap">1 / 5</b></div>
   <div id="lArea"></div>
+</section>
+
+<!-- LISTEN & RECALL (hands-free) -->
+<section id="v-audio" hidden>
+  <div class="qtop"><button class="ib" data-go="practice" aria-label="Back">&#x2715;</button><div class="prog"><i id="aProg"></i></div><b id="aCount" class="nowrap">1 / 10</b></div>
+  <div id="aArea"></div>
 </section>
 </main>
 
+<div class="ttsbar" id="ttsBar" hidden role="region" aria-label="Read aloud player">
+  <span class="tl" id="ttsLbl" aria-live="polite">Reading aloud</span>
+  <button class="ib" id="ttsSpd" aria-label="Reading speed">1&#xD7;</button>
+  <button class="ib" id="ttsStop" aria-label="Stop reading">&#x23F9;</button>
+  <button class="ib" id="ttsPrev" aria-label="Previous">&#x23EE;</button>
+  <button class="ib pri" id="ttsPlay" aria-label="Pause">&#x23F8;</button>
+  <button class="ib" id="ttsNext" aria-label="Next">&#x23ED;</button>
+</div>
+
 <nav class="tabbar" aria-label="Main">
-  <button data-go="home"><span>🏠</span>Home</button>
-  <button data-go="notes"><span>📘</span>Review</button>
-  <button data-go="practice"><span>🎯</span>Practice</button>
-  <button data-go="traps"><span>⚠️</span>Traps</button>
-  <button data-go="gloss"><span>📚</span>Glossary</button>
+  <button data-go="home"><span>&#x1F3E0;</span>Home</button>
+  <button data-go="notes"><span>&#x1F4D8;</span>Review</button>
+  <button data-go="practice"><span>&#x1F3AF;</span>Practice</button>
+  <button data-go="traps"><span>&#x26A0;&#xFE0F;</span>Traps</button>
+  <button data-go="gloss"><span>&#x1F4DA;</span>Glossary</button>
 </nav>
 
 <script src="data_notes.js"></script>
@@ -178,6 +202,7 @@
 <script src="data_cloze.js"></script>
 <script src="data_tf.js"></script>
 <script src="data_more.js"></script>
+<script src="data_sum.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

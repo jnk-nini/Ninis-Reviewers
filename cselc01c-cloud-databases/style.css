@@ -328,3 +328,65 @@ body{overflow-wrap:break-word}
   .qcard{padding:16px}
   .hero{padding:22px 18px 20px}
 }
+
+/* ===== v3 improvements: quick review, fewer & better-placed buttons ===== */
+.btn.full{width:100%;justify-content:center}
+.ttl.sm{margin:22px 0 10px}.ttl.sm h3{font-size:1.05rem;font-weight:900}
+/* Full notes / Quick review switch */
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);max-width:420px}
+.seg button{flex:1;border:0;background:none;padding:9px 12px;border-radius:999px;font-weight:800;color:var(--ink2);min-height:42px}
+.seg button.on{background:var(--card);color:var(--pri2);box-shadow:var(--shadow)}
+/* home: lesson rows (tap → quick review) */
+.prog-card{gap:16px;padding:16px}
+.prog-card .ring{width:96px;height:96px}.prog-card .ring>div{width:74px;height:74px}.prog-card .ring b{font-size:1.3rem}
+.ready-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:180px}
+.lessons{display:grid;gap:10px;margin-top:10px}
+.lrow{display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;width:100%;border-left:5px solid var(--tcol);transition:border-color .15s,transform .1s}
+.lrow:hover{transform:translateY(-1px);border-color:var(--pri)}
+.lrow .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--tsoft);flex:none}
+.lrow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lrow .tx b{font-weight:900;line-height:1.3}
+.lrow .tx small{color:var(--ink2);font-weight:700}
+.lrow .tr{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:2px}
+.lrow .tr i{display:block;height:100%;border-radius:99px;background:var(--tcol)}
+.lrow .go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pri-soft)}
+/* notes: lesson header with one Quick review button; one "Got it" button per section */
+.thead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.thead>div{flex:1;min-width:200px}
+.thead .qr{background:var(--card);flex:none}
+.secacts{justify-content:flex-end}
+.secacts .btn.pri{background:var(--tcol);border-color:var(--tcol);color:#fff}
+/* labels for content that is not from the PDFs */
+.hook::before{content:"💡 Memory aid · not from the PDFs";display:block;font-size:.72rem;font-weight:900;color:var(--pri2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.say{border-radius:var(--r-sm);padding:10px 14px;margin:12px 0;font-size:.95rem;background:var(--ok-soft);border-left:4px solid var(--ok)}
+.say::before{content:"From the slides";display:block;font-size:.72rem;font-weight:900;color:var(--ok);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.rule.tip h3::after{content:"Study tip · not from the PDFs";display:block;font-size:.72rem;font-weight:900;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+/* quick review page */
+#sumTabs{margin:4px 0 12px}
+.sumcard{padding:16px;border-top:5px solid var(--tcol,var(--pri))}
+.sumhead{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sumhead>div{flex:1;min-width:200px}
+.sumhead h3{font-size:1.15rem;font-weight:900}
+.sumhead p{margin:2px 0 0}
+.kps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kps li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:.95rem}
+.kps li>div{flex:1;min-width:0}
+.kps .kh{display:block;font-size:.8rem;font-weight:900;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.kps .chip.sl{margin-top:6px}
+.kps li .mk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;background:var(--tsoft,var(--bg2));color:var(--tcol,var(--ink2))}
+.kps li.ok .mk{background:var(--ok);color:#fff}
+.kps li.no{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:var(--bad-soft)}
+.kps li.no .mk{background:var(--bad);color:#fff}
+.kps .miss{margin-top:6px;font-size:.88rem;color:var(--ink2)}
+.kps .miss b{color:var(--ok)}
+.stickybar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));margin-top:14px;padding:10px 0 4px;background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+@media (min-width:860px){.stickybar{bottom:0}}
+/* setup: fewer controls visible at once */
+details.more{border:1px dashed var(--line);border-radius:14px;padding:4px 12px;margin-top:10px}
+details.more summary{cursor:pointer;font-weight:800;color:var(--pri2);padding:8px 0;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ "}
+details.more[open] summary::before{content:"－ "}
+#sumRes .ttl{margin-top:24px}
+.sec{scroll-margin-top:72px}
+@media (max-width:640px){#pTiles .tiles{grid-template-columns:1fr 1fr;gap:10px}#pTiles .tile{padding:12px}#pTiles .tile .ic{width:38px;height:38px;font-size:19px}#pTiles .tile h3{font-size:.98rem}#pTiles .tile p{font-size:.82rem}}
