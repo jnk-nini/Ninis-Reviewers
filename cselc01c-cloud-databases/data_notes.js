@@ -434,3 +434,356 @@ e:[
 <tr><td>Product details and orders</td><td>A **database** stores structured records, rather than treating cloud storage as a replacement for database operations.</td></tr></table>
 <ul><li>Choose based on **how the data must be accessed and managed**, the workload's **performance needs**, **sharing requirements**, **security**, **durability**, and **cost**.</li></ul>`}
 ]};
+
+/* ===== Containerization and Cloud-Native Development (added; slides are cited as "3·page") =====
+   f = Part 1: Why Containerization Matters (slides 3-14)
+   g = Part 2: Packaging Applications (slides 15-27)
+   h = Part 3: Connecting and Configuring Containers (slides 28-38) */
+D.TOPICS.f={name:"Why Containerization Matters",short:"Why Containers",icon:"📦",vol:3,part:"Containerization · Part 1",slides:"Slides 3–14"};
+D.TOPICS.g={name:"Packaging Applications",short:"Packaging Apps",icon:"🐳",vol:3,part:"Containerization · Part 2",slides:"Slides 15–27"};
+D.TOPICS.h={name:"Connecting and Configuring Containers",short:"Connecting Containers",icon:"🔗",vol:3,part:"Containerization · Part 3",slides:"Slides 28–38"};
+D.NOTES.f=[
+{h:"Lesson Objectives",sl:"3·2",b:`
+<p>Objectives for the lesson <b>Containerization and Cloud-Native Development</b> (CSELC01C - Cloud Computing Development):</p>
+<ul>
+<li>**Why Containerization Matters** — Explain common problems encountered when deploying applications across different environments and describe **virtualization, virtual machines, and containers**.</li>
+<li>**Packaging Applications** — Interpret the relationship between **container images and running containers** and describe the roles of **Docker and Podman** in container development.</li>
+<li>**Connecting and Configuring Containers** — Describe how containers **communicate** with other containers and external systems and distinguish **container storage from persistent storage**.</li>
+</ul>
+<div class="hook">🧠 Three parts: <b>Why</b> (problem + VMs + containers) → <b>Package</b> (image, Docker, Podman, Dockerfile, registry) → <b>Connect</b> (network, storage, config, Compose).</div>`},
+{h:"From Development to Deployment: “It Works on My Machine”",sl:"3·4–5",b:`
+<ul>
+<li>**Development environment**: The computer and tools used to **write and test** an application.</li>
+<li>**Production environment**: The environment where the application is made available for **actual users**.</li>
+<li>An application depends on more than source code, as it may require a particular **programming language version, libraries, environment settings, and external services**.</li>
+<li>Moving an application to a different environment can introduce **errors even when the code has not changed**.</li>
+</ul>
+<h4>“It Works on My Machine”</h4>
+<ul>
+<li>Developers often have software, libraries, and settings installed **locally** that are **missing from another computer**.</li>
+<li>**Different versions** of the same dependency can cause different behavior.</li>
+<li>**Manual setup** makes it harder to reproduce the same environment across multiple machines.</li>
+<li>The larger an application becomes, the more difficult it can be to maintain **consistent environments**.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A <b>Python API</b> runs on a developer's computer because the required packages are installed. When deployed to a server <b>without those packages</b>, the application <b>fails to start</b>.</div>
+<div class="trap">⚠️ The code did <b>not</b> change. The <b>environment</b> did. That is the problem containerization addresses.</div>`},
+{h:"Virtualization and How It Works",sl:"3·6–7",b:`
+<ul>
+<li>**Virtualization** is the use of **software** to create **virtual versions** of computing resources, such as computers, storage, networks, or operating environments.</li>
+<li>It allows **one physical computer** to support **multiple isolated** computing environments.</li>
+<li>Instead of assigning a separate physical server to every workload, organizations can **share hardware resources** among virtual environments.</li>
+<li>Virtualization improves **flexibility and resource utilization**, although the benefits depend on the workload and configuration.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A single physical server can host separate virtual machines for a <b>website, a database, and a testing environment</b>.</div>
+<h4>How does virtualization work?</h4>
+<ul>
+<li>The **physical computer** provides CPU, memory, storage, and network resources.</li>
+<li>A **hypervisor** creates and manages virtual machines, **allocating resources** to each one.</li>
+<li>Each virtual machine operates as a **separate computing environment**.</li>
+<li>The hypervisor helps **isolate** virtual machines and controls how they access the underlying hardware.</li>
+</ul>
+<table class="t"><tr><th>Hypervisor category</th><th>Where it runs</th></tr>
+<tr><td>**Type 1**</td><td>Runs **directly on the host hardware**.</td></tr>
+<tr><td>**Type 2**</td><td>Runs **as an application on top of an existing operating system**.</td></tr></table>
+<div class="hook">🧠 Type <b>1</b> = <b>1</b>st stop: straight on the hardware. Type <b>2</b> = sits on top of an OS (an app).</div>`},
+{h:"Virtual Machines: Benefits and Limitations",sl:"3·8–9",b:`
+<ul>
+<li>A **virtual machine (VM)** is a **software-based computer** with **virtualized hardware resources**.</li>
+<li>Each VM runs its **own guest operating system, including its own kernel**, along with applications and required software.</li>
+<li>VMs can run **different operating systems** on the same physical host when supported by the virtualization platform.</li>
+<li>A VM can be **created, configured, stopped, copied, or deleted** independently of other VMs.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A developer using <b>Windows</b> can create a <b>Linux VM</b> to test an application in a Linux environment without replacing the computer's main operating system.</div>
+<div class="two"><div class="box"><h5>**Benefits**</h5><ul>
+<li>Run **different operating systems** on the same physical hardware.</li>
+<li>Provide a **separate operating-system environment** for each workload.</li>
+<li>Support applications that need **operating-system-level control** or specialized configurations.</li>
+<li>Allow VMs to be **provisioned and managed through cloud platforms**.</li></ul></div>
+<div class="box"><h5>**Limitations**</h5><ul>
+<li>Each VM needs its **own guest operating system** and associated resources.</li>
+<li>**Operating-system updates and maintenance** must be managed for each VM.</li>
+<li>Starting and managing a complete operating system generally requires **more resources than running an individual container**.</li></ul></div></div>`},
+{h:"Understanding Containers",sl:"3·10–11",b:`
+<ul>
+<li>A **container** is an **isolated process** that runs an application with the **files, libraries, and dependencies** it needs.</li>
+<li>Unlike a traditional VM, a container does **not require a separate full guest operating system** for every application.</li>
+<li>Containers **share the host operating system's kernel** while maintaining **isolation** between workloads.</li>
+<li>This makes them useful for packaging applications that need to run **consistently** across development, testing, and production environments.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A Python API can be packaged with its required <b>Python runtime and libraries</b>, reducing the need to manually install those dependencies on every deployment server.</div>
+<h4>How does a container work?</h4>
+<ul>
+<li>A **container engine or runtime** starts and manages containers using **operating-system capabilities**.</li>
+<li>The application runs inside an **isolated environment** with its own view of **files, processes, and networking**.</li>
+<li>A container includes the application and required **user-space files**, but it **relies on the host kernel**.</li>
+<li>**Container images** provide the packaged files and dependencies used to create containers.</li>
+</ul>
+<div class="trap">⚠️ A container is <b>not simply a small virtual machine</b>. It is an <b>isolated application process that shares the host kernel</b>.</div>`},
+{h:"Why Are Containers Useful?",sl:"3·12",b:`
+<ul>
+<li>**Portability**: The same image can be run in **compatible container environments**.</li>
+<li>**Consistency**: Application dependencies can be **packaged** instead of relying entirely on software installed on the host.</li>
+<li>**Efficiency**: Containers generally use **fewer resources than separate VMs** because they share the host kernel.</li>
+<li>**Fast deployment**: Containers can often **start quickly**, making them useful for automated deployment workflows.</li>
+<li>**Independent components**: Applications can be divided into separate containers, such as a **frontend, API, and database**.</li>
+</ul>
+<div class="hook">🧠 <b>P-C-E-F-I</b> → “<b>P</b>eople <b>C</b>arry <b>E</b>xtra <b>F</b>ruit <b>I</b>nside” — Portability, Consistency, Efficiency, Fast deployment, Independent components.</div>
+<div class="trap">⚠️ Containerization does <b>not automatically solve</b> configuration, security, networking, or persistent-data problems. Those still need to be <b>designed and managed</b>.</div>`},
+{h:"Containers vs. Virtual Machines",sl:"3·13–14",b:`
+<table class="t"><tr><th>Feature</th><th>Virtual machines</th><th>Containers</th></tr>
+<tr><td>Main abstraction</td><td>**Virtual hardware**</td><td>**Isolated application processes**</td></tr>
+<tr><td>Operating system</td><td>**Each VM has a guest OS**</td><td>**Containers share the host kernel**</td></tr>
+<tr><td>Resource usage</td><td>Generally **higher**</td><td>Generally **lower**</td></tr>
+<tr><td>Startup</td><td>Usually **slower**</td><td>Usually **faster**</td></tr>
+<tr><td>Isolation</td><td>**Separate VM environments**</td><td>**Process-level isolation**</td></tr>
+<tr><td>Best suited for</td><td>**Full OS environments and diverse OS requirements**</td><td>**Packaging and running application components**</td></tr></table>
+<ul>
+<li>**Neither approach is always better.** VMs provide a **complete operating-system environment**, while containers are **lightweight** and useful for consistent application deployment.</li>
+<li>Containers can also **run inside VMs**, combining both technologies.</li>
+</ul>
+<h4>From virtual machines to containerized applications</h4>
+<ul>
+<li>**Virtual machines** help **abstract and allocate computing hardware**.</li>
+<li>**Containers** help **package and isolate applications** and their dependencies.</li>
+<li>Cloud environments commonly use **VMs as the underlying infrastructure** on which container workloads run.</li>
+<li>Containerization gives developers a **repeatable way to package applications** before deploying them to cloud infrastructure.</li>
+</ul>
+<div class="hook">🧠 VM = <b>V</b>irtual hardware + <b>own</b> guest OS. Container = <b>shares</b> the host kernel, packages the <b>app</b>.</div>`}
+];
+D.NOTES.g=[
+{h:"Container Image and Running Container",sl:"3·16–17",b:`
+<ul>
+<li>A **container image** is a **packaged, read-only template** used to create containers.</li>
+<li>It contains the application files, required **libraries, dependencies**, and other filesystem content needed to run the application.</li>
+<li>An image is created from a **sequence of build instructions** and can be **stored, copied, and shared**.</li>
+<li>Images commonly use **layers**, allowing compatible layers to be **reused** across images and helping reduce repeated downloads and builds.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A Python API image can include the <b>application source code</b>, the <b>Python runtime environment</b>, and the packages listed in <code>requirements.txt</code>.</div>
+<h4>From image to running container</h4>
+<ul>
+<li>A **container** is a **running — or otherwise created — instance** of a container image.</li>
+<li>The **image** supplies the packaged filesystem, while the **container** provides the **execution environment** for the application process.</li>
+<li>**Multiple containers** can be created from the **same image**, each having its own **runtime state and configuration**.</li>
+<li>Changes made to a container's **writable layer** do **not** automatically change the original image.</li>
+</ul>
+<div class="ex"><b>Example</b><br>One API image can be used to run a <b>development container</b> and a separate <b>testing container</b> without rebuilding the image for each instance.</div>
+<div class="hook">🧠 Image = <b>recipe/template</b> (read-only). Container = the <b>dish</b> made from it (running). One image → many containers.</div>`},
+{h:"Docker and the Basic Docker Workflow",sl:"3·18–19",b:`
+<ul>
+<li>**Docker** provides tools for **building, distributing, and running** containerized applications.</li>
+<li>Developers commonly use the **Docker command-line interface (CLI)** to build images, start containers, inspect their status, and manage their lifecycle.</li>
+<li>**Docker Engine** provides the **runtime and management capabilities** for containers on supported systems.</li>
+<li>Docker also supports **image distribution, networking, persistent storage, and multi-container workflows**.</li>
+</ul>
+<div class="trap">⚠️ <b>Docker is not the container itself.</b> It is a collection of <b>tools and services</b> that help developers work with containers.</div>
+<h4>The basic Docker workflow</h4>
+<ol>
+<li>**Write the application** and identify its dependencies.</li>
+<li>Create a **Dockerfile** describing how to package the application.</li>
+<li>**Build** a container image from that file.</li>
+<li>**Run** a container from the image.</li>
+<li>**Test** the application and adjust the image or configuration as needed.</li>
+</ol>
+<div class="ex"><b>Example</b><br>A student can take an <b>existing Python API</b>, package it into an image, and run it in a container instead of manually configuring the same runtime on every machine.</div>
+<div class="hook">🧠 <b>W-D-B-R-T</b> → “<b>W</b>e <b>D</b>o <b>B</b>uild, <b>R</b>un, <b>T</b>est” — Write, Dockerfile, Build, Run, Test.</div>`},
+{h:"Podman and Docker vs. Podman",sl:"3·20–21",b:`
+<ul>
+<li>**Podman** is a tool for **managing containers and container images**.</li>
+<li>It supports familiar container workflows, including **pulling images, running containers, and building images**.</li>
+<li>Podman can operate **without a central, always-running daemon** in common configurations.</li>
+<li>It supports **rootless containers**, allowing users to run containers **without requiring root privileges**, subject to platform and configuration limitations.</li>
+<li>Podman and Docker **overlap** in many everyday tasks, but they are **not identical** in architecture or every feature.</li>
+</ul>
+<table class="t"><tr><th>Feature</th><th>Docker</th><th>Podman</th></tr>
+<tr><td>Main purpose</td><td>Build and manage containerized applications</td><td>Build and manage containerized applications</td></tr>
+<tr><td>Common workflow</td><td>**Docker CLI and Docker Engine**</td><td>**Podman CLI and Podman tooling**</td></tr>
+<tr><td>Architecture</td><td>Docker Engine commonly uses a **daemon**</td><td>Commonly **daemonless**</td></tr>
+<tr><td>Rootless operation</td><td>Supported through **rootless Docker configurations**</td><td>Supported through **rootless containers**</td></tr>
+<tr><td>Image compatibility</td><td>Uses **OCI-compatible images**</td><td>Uses **OCI-compatible images**</td></tr></table>
+<ul>
+<li>Both tools can work with **many of the same container images**.</li>
+<li>However, command behavior, **networking, Compose support, platform integrations, and administration** may differ.</li>
+</ul>
+<div class="hook">🧠 Docker → <b>daemon</b> (Engine). Podman → <b>daemonless</b> + <b>rootless</b>. Both → <b>OCI</b> images.</div>`},
+{h:"What Is a Dockerfile?",sl:"3·22",b:`
+<ul>
+<li>A **Dockerfile** is a **text file** containing instructions used to **build a container image**.</li>
+<li>It describes the **base image, working directory, files to copy, dependencies to install, and default application command**.</li>
+<li>A Dockerfile makes image creation **repeatable**: developers can rebuild the image from the same instructions rather than manually configuring each environment.</li>
+<li>Dockerfiles are normally kept **alongside application source code** and can be tracked in **Git**.</li>
+</ul>
+<div class="trap">⚠️ A Dockerfile is a set of <b>build instructions</b> — <b>not</b> the running container and <b>not</b> the final image itself.</div>`},
+{h:"Common Dockerfile Instructions",sl:"3·23–24",b:`
+<table class="t"><tr><th>Instruction</th><th>Purpose</th></tr>
+<tr><td><code>FROM</code></td><td>Selects the **base image**</td></tr>
+<tr><td><code>WORKDIR</code></td><td>Sets the **working directory**</td></tr>
+<tr><td><code>COPY</code></td><td>**Copies files** into the image</td></tr>
+<tr><td><code>RUN</code></td><td>**Executes commands during image building**</td></tr>
+<tr><td><code>ENV</code></td><td>Defines **environment variables** in the image</td></tr>
+<tr><td><code>EXPOSE</code></td><td>**Documents** the port the application is intended to use</td></tr>
+<tr><td><code>CMD</code></td><td>Defines the **default command** to run when the container starts</td></tr></table>
+<ul>
+<li><code>RUN</code> executes **during image building**, while <code>CMD</code> specifies the **default runtime command**.</li>
+<li><code>EXPOSE</code> **documents** a port but does **not publish** it to the host by itself.</li>
+</ul>
+<h4>A simplified Dockerfile for an existing Python API</h4>
+<pre>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 8000
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]</pre>
+<ul>
+<li>Start with a **Python base image**.</li>
+<li>Set <code>/app</code> as the **working directory**.</li>
+<li>Copy and **install the application's Python dependencies**.</li>
+<li>Copy the **application files** into the image.</li>
+<li>**Document port 8000** and define the **default command** for starting the API.</li>
+<li>This example assumes the project contains <code>requirements.txt</code> and a <code>main.py</code> file that defines the ASGI application as <code>app</code>. The actual filenames and startup command **must match the project**.</li>
+</ul>
+<div class="hook">🧠 <b>F-W-C-R-E-E-C</b> → “<b>F</b>ive <b>W</b>hite <b>C</b>ats <b>R</b>ode <b>E</b>lectric <b>E</b>levators <b>C</b>arefully” — FROM, WORKDIR, COPY, RUN, ENV, EXPOSE, CMD.</div>
+<div class="trap">⚠️ <b>RUN</b> = while <b>building</b>. <b>CMD</b> = when the container <b>starts</b>. <b>EXPOSE</b> only <b>documents</b> the port.</div>`},
+{h:"Container Registry",sl:"3·25",b:`
+<ul>
+<li>A **container registry** is a service for **storing, managing, and distributing** container images.</li>
+<li>Developers can **upload** images to a registry and **retrieve** them from other computers or deployment environments.</li>
+<li>Registries organize images by **repository** and use **tags** to identify particular **versions or variants**.</li>
+<li>Registries may be **public or private**, depending on access policies.</li>
+<li>Common examples include **Docker Hub, GitHub Container Registry, Amazon Elastic Container Registry (Amazon ECR)**, and **Azure Container Registry**.</li>
+</ul>`},
+{h:"Building, Tagging, Testing, and Sharing an Image",sl:"3·26–27",b:`
+<h4>Building a container image</h4>
+<ul>
+<li>Image building transforms a **Dockerfile and its build context** into a container image.</li>
+<li>The **build context** is the set of files made available to the build process.</li>
+<li>The build tool processes the instructions, such as selecting a base image, installing dependencies, and copying application files.</li>
+<li>**Build caching** can reuse eligible results from earlier steps to reduce repeated work.</li>
+<li>A <code>.dockerignore</code> file can **exclude unnecessary files** from the build context, such as local virtual environments, cache files, and **secrets**.</li>
+</ul>
+<div class="ex"><b>Example</b><br>When a developer changes an API source file, a properly structured Dockerfile may allow <b>dependency-installation steps to be reused</b> rather than repeated.</div>
+<h4>Tagging, testing, and sharing</h4>
+<ol>
+<li>**Build**: Create an image from the Dockerfile.</li>
+<li>**Tag**: Assign a **repository name and version identifier**.</li>
+<li>**Test**: Run a container and verify that the application works as expected.</li>
+<li>**Push**: Upload the image to a registry.</li>
+<li>**Pull and deploy**: Retrieve that image in the target environment and run it there.</li>
+</ol>
+<pre>docker build -t apex-api:1.0 .
+docker run --rm -p 8000:8000 apex-api:1.0
+docker tag apex-api:1.0 YOUR_USERNAME/apex-api:1.0
+docker push YOUR_USERNAME/apex-api:1.0</pre>
+<ul>
+<li>Replace <code>YOUR_USERNAME</code> with the appropriate **registry namespace**.</li>
+<li>Before pushing, **authenticate** to the registry and ensure the image is **tagged for the intended destination**.</li>
+<li>The <code>--rm</code> option **removes the stopped container** after it exits; it does **not** delete the image.</li>
+</ul>
+<div class="hook">🧠 <b>B-T-T-P-P</b> → Build, Tag, Test, Push, Pull &amp; deploy.</div>`}
+];
+D.NOTES.h=[
+{h:"How Containers Communicate: Ports and Service Names",sl:"3·29–30",b:`
+<ul>
+<li>Containers can communicate with **other containers, the host machine, and external systems** through **networking**.</li>
+<li>A **container network** provides a way for connected containers to **exchange data**.</li>
+<li>Applications commonly use network communication between a **frontend, backend API, and database**.</li>
+<li>Container networking allows services to **remain separate** while still working together.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A web frontend sends an <b>HTTP request</b> to an API, and the API <b>queries a database</b> to retrieve the requested information.</div>
+<h4>Ports, service names, and network access</h4>
+<ul>
+<li>A **port** identifies a **communication endpoint** used by an application or service.</li>
+<li>**Port publishing** makes a container service accessible through a port on the **host machine**.</li>
+<li>Containers on the **same suitable Docker network** can usually communicate using their **container or service names** and the relevant listening ports.</li>
+<li>**Internal communication** does not always require publishing a port to the host.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A developer might publish an API on <b>host port 8000</b> so it can be accessed through <code>localhost:8000</code>. A <b>database container</b> can remain accessible <b>only to the API</b> through their shared internal network.</div>
+<div class="trap">⚠️ Publishing a port can <b>expose a service beyond the container itself</b>. Developers should publish <b>only the ports that need external access</b> and configure appropriate security controls.</div>`},
+{h:"Persistent Storage: Volumes and Bind Mounts",sl:"3·31–32",b:`
+<ul>
+<li>A container has a **writable layer** where an application can create or modify files while running.</li>
+<li>Data stored **only in that layer** is tied to the **container's lifecycle** and may be **lost when the container is removed**.</li>
+<li>**Persistent storage** keeps important data available **independently of an individual container's lifecycle**.</li>
+<li>**Databases, uploaded files, and application-generated records** often need persistent storage.</li>
+</ul>
+<div class="ex"><b>Example</b><br>If a <b>database container is removed and recreated</b>, its records should remain available when its storage is correctly configured to persist.</div>
+<h4>Volumes and bind mounts</h4>
+<table class="t"><tr><th>Approach</th><th>What it is</th><th>Often used for</th></tr>
+<tr><td>**Volumes**</td><td>**Managed by Docker**</td><td>**Persistent application data**, such as **database files**</td></tr>
+<tr><td>**Bind mounts**</td><td>Connect a **specific file or directory from the host machine** to a path inside the container</td><td>**Development**, when source-code changes need to appear **immediately** inside a container</td></tr></table>
+<ul>
+<li>A **volume** is often appropriate for persistent **database data**.</li>
+<li>A **bind mount** is often convenient when developers want to **edit application files on the host** while running the application inside a container.</li>
+</ul>
+<div class="hook">🧠 <b>V</b>olume = <b>V</b>ault managed by Docker (database data). <b>B</b>ind mount = <b>B</b>ridge to a folder on your host (live code edits).</div>`},
+{h:"Configuring Containers with Environment Variables",sl:"3·33–34",b:`
+<ul>
+<li>**Environment variables** are **named values** that applications can read at **runtime**.</li>
+<li>They allow configuration to be supplied **separately from the application's source code**.</li>
+<li>Examples include an API's **listening port, a database hostname, a database name, or a logging level**.</li>
+<li>The **same image** can be reused across **development, testing, and production** by supplying different configuration values.</li>
+</ul>
+<div class="ex"><b>Example</b><br>A development container may connect to a <b>test database</b>, while a production container uses a <b>production database</b> — without requiring separate images solely for those settings.</div>
+<div class="trap">⚠️ Environment variables are <b>not automatically secure</b>. Credentials should <b>not</b> be <b>committed to source control</b> or <b>baked into images</b>. Use suitable <b>secret-management mechanisms</b> and restrict access to sensitive configuration.</div>`},
+{h:"Why Use Multiple Containers?",sl:"3·35–36",b:`
+<ul>
+<li>A **multi-container application** divides an application into **separate services** that can run in their own containers.</li>
+<li>Each service can focus on a particular responsibility, such as **displaying the interface, processing API requests, or storing data**.</li>
+<li>Separate services can be **configured, updated, and scaled independently** when the architecture and infrastructure support it.</li>
+<li>Containers communicate through **configured networks and service endpoints**.</li>
+</ul>
+<div class="ex"><b>Example</b><br>An online shopping application might use a <b>frontend container, a backend API container, and a database container</b>. The API handles application logic and communicates with the database, while the frontend communicates with the API.</div>
+<h4>What must be configured?</h4>
+<ul>
+<li>**Networking**: Which services can communicate with each other?</li>
+<li>**Ports**: Which services need to be accessible from outside the container network?</li>
+<li>**Storage**: Which data must survive container replacement?</li>
+<li>**Configuration**: Which hostnames, ports, and settings does each service need?</li>
+<li>**Startup dependencies**: Which services should be started before others, and how does an application handle a dependency that is not ready yet?</li>
+</ul>
+<div class="trap">⚠️ Starting containers in a particular order does <b>not always mean</b> that a dependent service is <b>ready to accept requests</b>. Applications should handle <b>temporary connection failures</b> appropriately.</div>
+<div class="hook">🧠 <b>N-P-S-C-S</b> → Networking, Ports, Storage, Configuration, Startup dependencies.</div>`},
+{h:"Managing Multiple Containers with Docker Compose",sl:"3·37–38",b:`
+<ul>
+<li>**Docker Compose** is a tool for **defining and managing multi-container applications**.</li>
+<li>A Compose configuration file, commonly named <code>compose.yaml</code>, describes **services, images or build instructions, networks, volumes, and other settings**.</li>
+<li>Developers can **start or stop** the application's services using a **consistent set of commands**.</li>
+<li>Compose reduces the need to configure and start **every container separately**.</li>
+</ul>
+<pre>services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: db
+      DB_NAME: shop
+    depends_on:
+      - db
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: \${DB_PASSWORD}
+    volumes:
+      - database_data:/var/lib/postgresql/data
+volumes:
+  database_data:</pre>
+<h4>How to read this compose.yaml</h4>
+<ul>
+<li><code>api</code> is **built from the application in the current directory**.</li>
+<li><code>db</code> uses a **PostgreSQL image**.</li>
+<li><code>DB_HOST: db</code> uses the **Compose service name as the database hostname** on the shared default network.</li>
+<li><code>database_data</code> stores database files in a **named volume**.</li>
+<li><code>\${DB_PASSWORD}</code> supplies a value from the **environment or supported Compose configuration mechanisms**.</li>
+</ul>
+<h4>Important implementation notes</h4>
+<ul>
+<li>The API must actually **read** <code>DB_HOST</code> and <code>DB_NAME</code>, and its dependencies must include the necessary **database driver**.</li>
+<li><code>depends_on</code> controls **startup ordering**, but by itself it does **not guarantee that PostgreSQL is ready to accept connections**.</li>
+<li>Configure <code>DB_PASSWORD</code> **securely**; do **not** commit a real password in a public repository. For real deployments, use an appropriate **secrets-management** approach.</li>
+<li>This <code>compose.yaml</code> illustrates the **structure**, not a complete production configuration.</li>
+</ul>
+<div class="trap">⚠️ <code>depends_on</code> = <b>start order</b> only, <b>not readiness</b>.</div>`}
+];

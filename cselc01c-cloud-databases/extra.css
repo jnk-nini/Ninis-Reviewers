@@ -26,3 +26,10 @@ body.tts-on .fb .qacts{bottom:calc(150px + env(safe-area-inset-bottom))}
 .speaking{outline:3px solid var(--pri);outline-offset:3px}
 .sec,.kps li,.gi{scroll-margin-top:84px}
 .no-tts .tts,.no-tts [data-act="audio"]{display:none!important}
+
+/* ---------- Containerization topics (f, g, h): their own tints ---------- */
+:root{--tf:#E08A3C;--tg:#2FA37A;--th:#B25FC4;--tf-s:#FCEEDD;--tg-s:#DFF3EA;--th-s:#F4E6F8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tf:#F2A765;--tg:#5CCB9C;--th:#D08FE0;--tf-s:#3F2E1E;--tg-s:#173A33;--th-s:#33224A}}
+:root[data-theme="dark"]{--tf:#F2A765;--tg:#5CCB9C;--th:#D08FE0;--tf-s:#3F2E1E;--tg-s:#173A33;--th-s:#33224A}
+.tp-f{--tcol:var(--tf);--tsoft:var(--tf-s)}.tp-g{--tcol:var(--tg);--tsoft:var(--tg-s)}.tp-h{--tcol:var(--th);--tsoft:var(--th-s)}
+.pill.tp.tp-f[aria-pressed="true"],.pill.tp.tp-g[aria-pressed="true"],.pill.tp.tp-h[aria-pressed="true"]{color:#fff}

@@ -240,3 +240,94 @@ D.PAIRS=[
 ["e","Amazon EFS","Amazon EBS","EFS = File storage. EBS = Block storage. (S3 = Object storage.)"],
 ["e","Object storage","Block storage","Object = IDs + metadata, APIs, scalable for large data. Block = addressable blocks in a volume, disk operations, low-latency frequent read/write."]
 ];
+
+/* ---- Containerization and Cloud-Native Development (added) ---- */
+D.MC.push(
+["f","3·5","A Python API runs on a developer's computer but fails to start on a server. What is the most likely cause?","The server does not have the required packages",["The code has a different license","The server has too much memory","The API uses too many ports"],"The code did not change.","It works on my machine: required packages installed locally are missing from the server."],
+["f","3·7","Which hypervisor category runs directly on the host hardware?","Type 1",["Type 2","Type 3","Type 0"],"Straight on the hardware.","Type 1 runs directly on host hardware; Type 2 runs as an application on top of an existing OS."],
+["f","3·7","Which hypervisor category runs as an application on top of an existing operating system?","Type 2",["Type 1","Type 3","Type 0"],"Sits on an OS.","Type 2 runs as an application on an existing operating system."],
+["f","3·8","What does each virtual machine run?","Its own guest operating system, including its own kernel",["The host kernel shared with other VMs","Only application files with no OS","A container engine only"],"VMs are heavier.","Each VM runs its own guest OS including its own kernel."],
+["f","3·9","Which is a limitation of virtual machines?","Each VM needs its own guest operating system and associated resources",["They cannot run different operating systems","They cannot be copied or deleted","They cannot be managed through cloud platforms"],"Think about the OS per VM.","Limitations: own guest OS, per-VM OS updates, more resources than a container."],
+["f","3·10","Containers share which part of the host operating system?","The kernel",["The registry","The hypervisor","The guest OS"],"One core, many containers.","Containers share the host OS kernel while keeping isolation."],
+["f","3·11","Which statement about containers is correct?","A container is an isolated application process that shares the host kernel",["A container is a small virtual machine with its own kernel","A container requires its own hypervisor","A container is the same as an image"],"It is not a small VM.","A container is not simply a small VM."],
+["f","3·12","Which is listed as a reason containers are useful?","Independent components such as a frontend, API, and database",["They remove the need for security","They guarantee persistent data","They replace all virtual machines"],"Think benefits slide.","Benefits: portability, consistency, efficiency, fast deployment, independent components."],
+["f","3·13","Which feature describes containers compared with VMs?","Process-level isolation",["Virtual hardware abstraction","A guest OS for each instance","Always slower startup"],"Table row: Isolation.","Containers = isolated application processes with process-level isolation."],
+["f","3·13","Which is best suited for full OS environments and diverse OS requirements?","Virtual machines",["Containers","Dockerfiles","Registries"],"Table row: Best suited for.","VMs suit full OS environments; containers suit packaging and running application components."],
+["f","3·14","Cloud environments commonly use which technology as the infrastructure on which container workloads run?","Virtual machines",["Bind mounts","Registries","Dockerfiles"],"Slide 14.","VMs commonly underlie container workloads."],
+["g","3·16","What is a container image?","A packaged, read-only template used to create containers",["A running instance of an application","A text file with build instructions","A service for storing images"],"Template.","An image is a read-only template; the container is the running instance."],
+["g","3·17","What is the relationship between an image and containers?","Multiple containers can be created from the same image",["One image can create only one container","A container creates an image when stopped","Containers and images are the same thing"],"One-to-many.","Many containers can come from one image, each with its own runtime state."],
+["g","3·18","Which best describes Docker?","A collection of tools and services for working with containers",["The container itself","A hypervisor","A container registry only"],"Toolset.","Docker is not the container itself."],
+["g","3·19","What is the correct order of the basic Docker workflow?","Write application, create Dockerfile, build image, run container, test",["Run container, build image, write application, test","Build image, create Dockerfile, run container, write application","Create Dockerfile, test, build image, write application"],"Start with the app.","Write → Dockerfile → Build → Run → Test."],
+["g","3·20","Which feature is commonly associated with Podman?","It is commonly daemonless",["It always requires a central daemon","It cannot run rootless containers","It cannot use OCI images"],"Not like Docker Engine.","Podman can operate without a central, always-running daemon."],
+["g","3·21","Which is true of Docker and Podman images?","Both use OCI-compatible images",["Docker images cannot be used by Podman at all","Podman images cannot be pushed to registries","Only Docker supports OCI"],"Slide 21.","Both tools can work with many of the same container images."],
+["g","3·22","What is a Dockerfile?","A text file containing instructions used to build a container image",["A running container","A final container image","A container registry"],"Instructions.","A Dockerfile is a set of build instructions, not the container or the image."],
+["g","3·23","Which Dockerfile instruction selects the base image?","FROM",["WORKDIR","COPY","CMD"],"Starting point.","FROM selects the base image."],
+["g","3·23","Which Dockerfile instruction executes commands during image building?","RUN",["CMD","ENV","EXPOSE"],"Build-time.","RUN executes during build; CMD specifies the default runtime command."],
+["g","3·23","Which instruction only documents the port the application is intended to use?","EXPOSE",["CMD","RUN","COPY"],"It does not publish.","EXPOSE documents a port but does not publish it to the host."],
+["g","3·25","Which is an example of a container registry?","Docker Hub",["Docker Compose","Podman","bind mount"],"Stores images.","Examples: Docker Hub, GitHub Container Registry, Amazon ECR, Azure Container Registry."],
+["g","3·26","What does a .dockerignore file do?","Excludes unnecessary files from the build context",["Publishes ports","Defines the default command","Stores the final image"],"Like .gitignore.","It can exclude local virtual environments, cache files, and secrets."],
+["g","3·27","What is the correct order after building an image?","Tag, test, push, pull and deploy",["Push, tag, test, pull","Test, push, tag, build","Pull, tag, build, push"],"Build is already done.","Build → Tag → Test → Push → Pull and deploy."],
+["g","3·27","What does the --rm option do in docker run?","Removes the stopped container after it exits",["Deletes the image","Removes the registry","Removes the Dockerfile"],"Not the image.","--rm removes the stopped container; it does not delete the image."],
+["h","3·29","In a typical application, how do the frontend, API, and database work together?","The frontend calls the API, and the API queries the database",["The frontend queries the database directly","The database calls the frontend","The API runs only on the host"],"HTTP request then query.","A web frontend sends an HTTP request to an API, and the API queries a database."],
+["h","3·30","What does port publishing do?","Makes a container service accessible through a port on the host machine",["Documents a port without opening it","Stores the port in the image","Removes a port from the network"],"Opens it to the host.","Publishing exposes a service beyond the container itself."],
+["h","3·30","How can containers on the same Docker network usually find each other?","By container or service names and the relevant listening ports",["Only by IP addresses","Only through the registry","Only through bind mounts"],"Names, not necessarily IPs.","Internal communication does not always require publishing a port."],
+["h","3·31","What happens to data stored only in a container's writable layer when the container is removed?","It may be lost",["It is automatically saved to the image","It is automatically copied to the registry","It moves to the host kernel"],"Not persistent.","Persistent storage keeps data independent of a container's lifecycle."],
+["h","3·32","Which storage approach is managed by Docker and commonly used for database files?","Volumes",["Bind mounts","Layers","Tags"],"Docker-managed.","Volumes are often appropriate for persistent database data."],
+["h","3·32","Which is often convenient when developers want source-code changes to appear immediately inside a container?","Bind mounts",["Volumes","Registries","Tags"],"Host folder.","Bind mounts connect a host file or directory to a path in the container."],
+["h","3·33","Why use environment variables?","To supply configuration separately from the source code",["To make images larger","To replace the Dockerfile","To remove the need for a database"],"Config outside the code.","The same image can be reused across environments with different values."],
+["h","3·34","Which statement about environment variables is correct?","They are not automatically secure",["They are always encrypted","They should hold credentials baked into images","They replace secret management"],"Slide 34.","Do not commit credentials to source control or bake them into images."],
+["h","3·36","Which is NOT one of the items that must be configured in a multi-container application?","Hypervisor type",["Networking","Storage","Startup dependencies"],"Networking, ports, storage, configuration, startup dependencies.","Hypervisor type is not on the slide."],
+["h","3·37","What does Docker Compose do?","Defines and manages multi-container applications",["Builds a single image only","Replaces the container registry","Provides a hypervisor"],"Compose file.","A compose.yaml describes services, networks, volumes, and other settings."],
+["h","3·38","In the example compose.yaml, what does database_data store?","Database files in a named volume",["The API source code","The registry password","The Dockerfile"],"Named volume.","database_data:/var/lib/postgresql/data."],
+["h","3·38","What does depends_on control?","Startup ordering",["Whether the database is ready","Which images are public","Which ports are published"],"Order only.","By itself it does not guarantee that PostgreSQL is ready to accept connections."]
+);
+D.LISTS.push(
+["f","3·12","Name the 5 reasons containers are useful.",["Portability","Consistency","Efficiency","Fast deployment|fast","Independent components|independent"],"P-C-E-F-I — People Carry Extra Fruit Inside"],
+["f","3·2","Name the 3 parts of the lesson.",["Why Containerization Matters|why","Packaging Applications|packaging","Connecting and Configuring Containers|connecting"],"Why → Package → Connect"],
+["g","3·19","List the 5 steps of the basic Docker workflow (in order).",["Write the application|write","Create a Dockerfile|dockerfile","Build a container image|build","Run a container|run","Test the application|test"],"W-D-B-R-T"],
+["g","3·23","Name the 7 common Dockerfile instructions.",["FROM","WORKDIR","COPY","RUN","ENV","EXPOSE","CMD"],"F-W-C-R-E-E-C"],
+["g","3·25","Name the 4 container registry examples.",["Docker Hub","GitHub Container Registry|github","Amazon Elastic Container Registry|amazon ecr|ecr","Azure Container Registry|azure"],"Hub, GitHub, ECR, Azure"],
+["g","3·27","List the 5 steps after writing a Dockerfile: build, tag, test, push, pull and deploy.",["Build","Tag","Test","Push","Pull and deploy|pull"],"B-T-T-P-P"],
+["h","3·36","Name the 5 things that must be configured in a multi-container application.",["Networking","Ports","Storage","Configuration","Startup dependencies|startup"],"N-P-S-C-S"],
+["h","3·32","Name the 2 ways to make data available inside containers.",["Volumes","Bind mounts|bind mount"],"Volume = Docker-managed; bind mount = host folder"]
+);
+D.SPELL.push(
+["f","3·5","“It works on my machine”",["“It work on my machine”","“It works in my machine”","“It works on my computer”"],"Classic deployment problem"],
+["f","3·7","hypervisor",["hypervizor","hyper-visor","hypervisior"],"Creates and manages VMs"],
+["f","3·8","virtual machine (VM)",["virtual machine (VN)","virtual machin (VM)","virtual-machine (VM)"],"Software-based computer"],
+["g","3·16","container image",["container imagine","containter image","contain image"],"Read-only template"],
+["g","3·18","Docker",["Dokcer","Dockr","Doker"],"Container development platform"],
+["g","3·20","Podman",["Podmen","PodMan.","Pod-man"],"Daemonless alternative"],
+["g","3·22","Dockerfile",["DockerFile","Docker file","Dockerfille"],"Text file of build instructions"],
+["g","3·26",".dockerignore",["dockerignore.",".docker-ignore",".dockerignor"],"Excludes files from the build context"],
+["h","3·37","Docker Compose",["Docker Compost","Docker Compos","Docker Compse"],"Multi-container tool"],
+["h","3·37","compose.yaml",["compose.yml.","compose.yamel","compos.yaml"],"Commonly named Compose file"]
+);
+D.TRAPS.push(
+["f","3·5","If the code works on the developer's machine, it will work on every server.","Moving an app to a different environment can introduce errors even when the code has not changed (missing packages, different versions, settings)."],
+["f","3·11","A container is a small virtual machine.","A container is NOT simply a small VM. It is an isolated application process that shares the host kernel."],
+["f","3·10","Every container needs its own full guest operating system.","Unlike a VM, a container does NOT require a separate full guest OS for every application; containers share the host kernel."],
+["f","3·12","Containerization automatically solves configuration, security, networking, and persistent data.","It does NOT automatically solve them; they still need to be designed and managed."],
+["f","3·13","Containers are always better than VMs.","Neither approach is always better. VMs provide a complete OS environment; containers are lightweight. Containers can also run inside VMs."],
+["g","3·18","Docker is the container.","Docker is NOT the container itself. It is a collection of tools and services."],
+["g","3·22","A Dockerfile is a running container or the final image.","A Dockerfile is a set of build instructions, not the running container and not the final image."],
+["g","3·23","EXPOSE publishes the port to the host.","EXPOSE only documents the port; it does not publish it to the host by itself."],
+["g","3·23","CMD executes during image building.","RUN executes during image building; CMD specifies the default command when the container starts."],
+["g","3·27","--rm deletes the image.","--rm removes the stopped container after it exits; it does not delete the image."],
+["g","3·21","Docker and Podman are identical.","They overlap in many everyday tasks but are not identical in architecture or every feature."],
+["h","3·30","Internal container communication always needs a published port.","Internal communication does not always require publishing a port to the host."],
+["h","3·31","Data in a container's writable layer is permanent.","Data stored only in that layer is tied to the container's lifecycle and may be lost when the container is removed."],
+["h","3·34","Environment variables keep secrets safe.","Environment variables are NOT automatically secure; do not commit credentials to source control or bake them into images."],
+["h","3·36","If containers start in order, the dependent service is ready.","Starting order does not always mean a dependent service is ready to accept requests."],
+["h","3·38","depends_on makes PostgreSQL ready before the API starts.","depends_on controls startup ordering only; it does not guarantee PostgreSQL is ready to accept connections."]
+);
+D.PAIRS.push(
+["f","Virtual machine","Container","VM = virtual hardware, own guest OS and kernel. Container = isolated application process sharing the host kernel."],
+["f","Type 1 hypervisor","Type 2 hypervisor","Type 1 = runs directly on the host hardware. Type 2 = runs as an application on top of an existing OS."],
+["g","Container image","Running container","Image = packaged, read-only template. Container = running (or created) instance of an image."],
+["g","Docker","Podman","Docker Engine commonly uses a daemon; Podman is commonly daemonless. Both use OCI-compatible images."],
+["g","RUN","CMD","RUN executes commands during image building. CMD defines the default command when the container starts."],
+["g","Dockerfile","Container registry","Dockerfile = build instructions for an image. Registry = service that stores, manages, and distributes images."],
+["h","Volume","Bind mount","Volume = managed by Docker, persistent data such as database files. Bind mount = host file or directory connected into the container, handy in development."],
+["h","Port publishing","Internal network communication","Publishing opens a service on a host port. Containers on the same network can talk by service name without publishing."]
+);

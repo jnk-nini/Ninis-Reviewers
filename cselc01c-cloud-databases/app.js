@@ -10,7 +10,7 @@ const T=D.TOPICS,TK=Object.keys(T);
 Object.keys(D.NOTES).forEach(t=>D.NOTES[t].forEach(x=>{x.b=x.b.replace(/class="hook">🧠 /g,'class="hook">')
   .replace(/class="hook">(?=Choose the database model that|<b>Frontend validation|<b>Backup<\/b> is the process)/g,'class="say">')}));
 const NITC="Not in the choices";
-const slideTxt=sl=>{const p=String(sl).split("·");return"Vol "+p[0]+" · Slide"+(/[–-]/.test(p[1])?"s ":" ")+p[1]};
+const slideTxt=sl=>{const p=String(sl).split("·");return(p[0]==="3"?"Containerization":"Vol "+p[0])+" · Slide"+(/[–-]/.test(p[1])?"s ":" ")+p[1]};
 const hsh=s=>{let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return(x>>>0).toString(36)};
 
 /* ---------- storage (safe) ---------- */

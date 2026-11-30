@@ -1,5 +1,5 @@
 /* Offline support: app files are cached on first visit; fonts are cached when first fetched. */
-const CACHE="clouddb-reviewer-v4";
+const CACHE="clouddb-reviewer-v5";
 const FILES=["./","index.html","style.css","extra.css","app.js","data_notes.js","data_more.js","data_sum.js","data_cloze.js","data_tf.js","data_facts.js","manifest.webmanifest","icon.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

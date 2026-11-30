@@ -323,3 +323,45 @@ D.SUM={
 }
 ]
 };
+
+/* Containerization and Cloud-Native Development (added) */
+D.SUM.f=[
+{"h":"Lesson Objectives","k":"Three parts: **Why Containerization Matters**, **Packaging Applications**, and **Connecting and Configuring Containers**.","sl":"3·2"},
+{"h":"From Development to Deployment","k":"An application depends on more than source code (language version, libraries, environment settings, external services), so moving it can introduce **errors even when the code has not changed**.","sl":"3·4"},
+{"h":"“It Works on My Machine”","k":"Local software, libraries, and settings are **missing from another computer**, and **different versions** of a dependency can cause different behavior. **Manual setup** is hard to reproduce.","sl":"3·5"},
+{"h":"Virtualization and Virtual Machines","k":"**Virtualization** uses software to create **virtual versions** of computing resources, letting **one physical computer** support **multiple isolated** environments.","sl":"3·6"},
+{"h":"How Does Virtualization Work?","k":"A **hypervisor** creates and manages VMs and allocates resources. **Type 1** runs directly on the host hardware; **Type 2** runs as an application on top of an existing OS.","sl":"3·7"},
+{"h":"What Is a Virtual Machine?","k":"A **VM** is a software-based computer with virtualized hardware. Each VM runs its **own guest operating system, including its own kernel**.","sl":"3·8"},
+{"h":"Benefits and Limitations of VMs","k":"Benefits: different operating systems, a separate OS per workload, OS-level control. Limitations: each VM needs its **own guest OS**, OS updates per VM, and **more resources** than a container.","sl":"3·9"},
+{"h":"Understanding Containers","k":"A **container** is an **isolated process** that runs an application with its files, libraries, and dependencies. Containers **share the host operating system's kernel**.","sl":"3·10"},
+{"h":"How Does a Container Work?","k":"A **container engine or runtime** starts and manages containers. A container is **not simply a small virtual machine**; it is an isolated application process that shares the host kernel.","sl":"3·11"},
+{"h":"Why Are Containers Useful?","k":"**Portability, Consistency, Efficiency, Fast deployment, Independent components.** Containerization does **not automatically solve** configuration, security, networking, or persistent-data problems.","sl":"3·12"},
+{"h":"Containers vs. Virtual Machines","k":"VMs = **virtual hardware**, each with a guest OS, process separation by VM. Containers = **isolated application processes** sharing the host kernel. **Neither is always better.**","sl":"3·13"},
+{"h":"From VMs to Containerized Applications","k":"VMs abstract and allocate **hardware**; containers package and isolate **applications**. Cloud environments commonly use **VMs as the infrastructure** on which containers run.","sl":"3·14"}
+];
+D.SUM.g=[
+{"h":"What Is a Container Image?","k":"A **container image** is a **packaged, read-only template** used to create containers. Images commonly use **layers** that can be reused.","sl":"3·16"},
+{"h":"From Image to Running Container","k":"A **container** is a running (or created) **instance of an image**. **Multiple containers** can come from one image; changes to the **writable layer** do not change the image.","sl":"3·17"},
+{"h":"Docker","k":"**Docker** provides tools for **building, distributing, and running** containers. It is **not the container itself**: it is a collection of tools and services.","sl":"3·18"},
+{"h":"The Basic Docker Workflow","k":"**Write the application → Create a Dockerfile → Build an image → Run a container → Test and adjust.**","sl":"3·19"},
+{"h":"Podman","k":"**Podman** manages containers and images, is commonly **daemonless**, and supports **rootless containers**. It overlaps with Docker but is **not identical**.","sl":"3·20"},
+{"h":"Docker vs. Podman","k":"Docker Engine commonly uses a **daemon**; Podman is commonly **daemonless**. Both use **OCI-compatible images**, but networking, Compose support, and administration may differ.","sl":"3·21"},
+{"h":"What Is a Dockerfile?","k":"A **Dockerfile** is a **text file of build instructions** for an image. It is **not** the running container and **not** the final image.","sl":"3·22"},
+{"h":"Common Dockerfile Instructions","k":"**FROM** base image · **WORKDIR** working directory · **COPY** files · **RUN** during build · **ENV** variables · **EXPOSE** documents a port · **CMD** default command.","sl":"3·23"},
+{"h":"A Simplified Python API Dockerfile","k":"Start from a Python base image, set **/app**, install dependencies from **requirements.txt**, copy the files, **EXPOSE 8000**, and set the default start **CMD**.","sl":"3·24"},
+{"h":"What Is a Container Registry?","k":"A **container registry** stores, manages, and distributes images, organized by **repository** and **tags**. Examples: Docker Hub, GitHub Container Registry, Amazon ECR, Azure Container Registry.","sl":"3·25"},
+{"h":"Building a Container Image","k":"Building turns a **Dockerfile and its build context** into an image. **Build caching** reuses earlier steps; **.dockerignore** excludes unnecessary files and secrets.","sl":"3·26"},
+{"h":"Tagging, Testing, and Sharing","k":"**Build → Tag → Test → Push → Pull and deploy.** The **--rm** option removes the stopped container, **not the image**.","sl":"3·27"}
+];
+D.SUM.h=[
+{"h":"How Containers Communicate","k":"Containers communicate with **other containers, the host machine, and external systems** through networking. A container network lets connected containers **exchange data**.","sl":"3·29"},
+{"h":"Ports, Service Names, and Network Access","k":"**Port publishing** makes a service reachable on a **host port**. Containers on the same Docker network can use **container or service names**. Publish **only** the ports that need external access.","sl":"3·30"},
+{"h":"Why Containers Need Persistent Storage","k":"Data in a container's **writable layer** is tied to its lifecycle and may be **lost when the container is removed**. Databases and uploaded files need **persistent storage**.","sl":"3·31"},
+{"h":"Volumes and Bind Mounts","k":"**Volumes** are managed by Docker (database files). **Bind mounts** connect a **host file or directory** to a container path (handy in development).","sl":"3·32"},
+{"h":"Environment Variables","k":"**Environment variables** are named values read at **runtime**, supplied separately from the source code. The **same image** can be reused across environments.","sl":"3·33"},
+{"h":"Environment Variables Are Not Secure by Default","k":"Credentials should **not** be committed to source control or **baked into images**. Use **secret-management** mechanisms and restrict access.","sl":"3·34"},
+{"h":"Why Use Multiple Containers?","k":"A **multi-container application** divides an app into services (frontend, API, database) that can be **configured, updated, and scaled independently**.","sl":"3·35"},
+{"h":"What Must Be Configured?","k":"**Networking, Ports, Storage, Configuration, Startup dependencies.** Starting order does **not** mean a dependency is **ready**.","sl":"3·36"},
+{"h":"Docker Compose","k":"**Docker Compose** defines and manages multi-container apps with a file commonly named **compose.yaml**, so services start and stop with a consistent set of commands.","sl":"3·37"},
+{"h":"Reading compose.yaml","k":"**DB_HOST: db** uses the **service name** as the hostname. **depends_on** controls **startup order only**, not readiness. Keep **DB_PASSWORD** out of public repositories.","sl":"3·38"}
+];
