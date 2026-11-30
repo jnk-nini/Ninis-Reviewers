@@ -76,7 +76,7 @@ function segment(el, items, value, onPick) {
   el.innerHTML = items.map(([v, label]) => `<button role="radio" aria-checked="${String(v) === String(value)}" data-v="${esc(v)}">${label}</button>`).join('');
   el.onclick = e => { const b = e.target.closest('button'); if (!b) return; $$('button', el).forEach(x => x.setAttribute('aria-checked', x === b)); onPick(b.dataset.v); };
 }
-const lessonItems = [['all', 'All lessons combined'], ['1', 'Lesson 1 · Digital Arts'], ['2', 'Lesson 2 · Reading Images']];
+const lessonItems = [['all', 'All lessons combined'], ['1', 'Lesson 1 · Digital Arts'], ['2', 'Lesson 2 · Reading Images'], ['3', 'Lesson 3 · Illustration, Design & Typography'], ['4', 'Lesson 4 · Computer-Generated Art']];
 
 /* ---------------- theme & sky ---------------- */
 function applyTheme() {
@@ -129,7 +129,7 @@ function renderHome() {
     [`${learned}/${CARDS.length}`, 'flashcards learned'], [S.best ? S.best + '%' : '–', 'best mock exam']
   ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
   let h = '';
-  [1, 2].forEach(l => {
+  [1, 2, 3, 4].forEach(l => {
     h += `<h4>${esc(LES[l].short)} · ${esc(LES[l].name)}</h4>`;
     TOP.filter(t => t.lesson === l).forEach(t => {
       const v = mastery(qidsOfTopic(t.id));
@@ -156,7 +156,7 @@ $('#resetBtn').onclick = () => {
 /* ---------------- notes ---------------- */
 function buildNotes() {
   let h = '', n = 0;
-  [1, 2].forEach(l => {
+  [1, 2, 3, 4].forEach(l => {
     h += `<h3 class="lesson-h" data-lesson="${l}">${esc(LES[l].short)}: ${esc(LES[l].name)}</h3>`;
     TOP.filter(t => t.lesson === l).forEach(t => {
       n++;

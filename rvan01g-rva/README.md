@@ -1,6 +1,6 @@
 # RVA Midterms CS301 Reviewer
 
-Reviewer for **Lesson 1: Digital Arts and Technology** and **Lesson 2: Reading Images, Symbolism, Meaning & Context, Visual Communication**.
+Reviewer for **Lesson 1: Digital Arts and Technology**, **Lesson 2: Reading Images, Symbolism, Meaning & Context, Visual Communication**, **Lesson 3: Digital Illustration, Graphic Design, and Typography**, and **Lesson 4: Computer Generated Art**.
 
 Static site, no build step. Works offline through a service worker (`sw.js`). Starry Night theme (night and day).
 

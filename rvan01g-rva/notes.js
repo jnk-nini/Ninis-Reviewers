@@ -980,3 +980,569 @@ window.FACTS = [
   ["context","Geographic context","Location influences meaning (umbrella: protection from rain vs sunlight).",["geographic","geographical context"]],
   ["context","Deeper Meaning","Context (Background) + Symbolism (Visual/Textual clues) = ?"]
 ];
+
+/* ===== Added lessons (appended; existing items keep their positions so saved progress stays safe) =====
+   Lesson 3: Digital Illustration, Graphic Design, and Typography (Graphical Arts slides)
+   Lesson 4: Computer Generated Art (Computer Generated Art slides) */
+window.LESSONS[3] = { name: "Digital Illustration, Graphic Design, and Typography", short: "Lesson 3" };
+window.LESSONS[4] = { name: "Computer Generated Art", short: "Lesson 4" };
+
+window.TOPICS.push(
+  { id: "raster",    lesson: 3, icon: "🟦", name: "Raster Graphics" },
+  { id: "vector",    lesson: 3, icon: "✒️", name: "Vector Graphics" },
+  { id: "typeclass", lesson: 3, icon: "🔠", name: "Typography: Anatomy, Types & Kerning" },
+  { id: "tracklead", lesson: 3, icon: "↔️", name: "Tracking & Leading" },
+  { id: "csstype",   lesson: 3, icon: "💻", name: "Typography in CSS & SVG, Activity" },
+  { id: "cgtypes",   lesson: 4, icon: "🤖", name: "Types of Computer-Generated Art" },
+  { id: "cgcode",    lesson: 4, icon: "🐍", name: "Code Examples: 3D, Algorithmic & Generative" }
+);
+
+Object.assign(window.NOTES, {
+
+raster: {
+  must: [
+    "Digital Illustration, Graphic Design, & Typography = the creative process of producing visual content for communication, branding, and artistic expression.",
+    "Digital illustration = creating artwork and images. Graphic design = organizing visual elements to convey messages effectively. Typography = selecting and arranging fonts for readability and visual appeal.",
+    "Raster graphics (bitmap graphics) = digital images structured as a grid of individual-colored squares called pixels (\"picture elements\").",
+    "Raster images have a fixed width and height in pixels: 1920 x 1080 = 1,920 wide by 1,080 high, over 2 million data points.",
+    "24-bit RGB: 3 channels (Red, Green, Blue), 8 bits each, 2^8 = 256 shades per channel = over 16.7 million colors. Grayscale = 8-bit. CMYK = printing, 4 channels.",
+    "Raster images do not scale indefinitely: downscaling is generally seamless; upscaling (interpolation, e.g., Bilinear or Bicubic) causes blurriness, artifacts, and pixelation.",
+    "JPEG/JPG = lossy, no transparency. PNG = lossless, transparency (alpha channel). WEBP = lossy and lossless, transparency. GIF = lossless, limited to 256 colors, binary transparency. RAW/TIFF = uncompressed/proprietary lossless.",
+    "Lossy = degrades slightly each time it is saved (generation loss), irreversible, very small file. Lossless = zero quality loss no matter how many re-saves, fully reversible, moderate to large file."
+  ],
+  html: `
+<h4>Digital Illustration, Graphic Design, and Typography</h4>
+<p class="def"><b class="k">Digital Illustration, Graphic Design, &amp; Typography</b> is the creative process of producing visual content for <b class="k">communication, branding, and artistic expression</b>.</p>
+<ul>
+<li><b class="k">Digital illustration</b>: creating artwork and images.</li>
+<li><b class="k">Graphic design</b>: organizing visual elements to convey messages effectively.</li>
+<li><b class="k">Typography</b>: selecting and arranging fonts to enhance readability and visual appeal.</li>
+</ul>
+<p>These disciplines are widely used in <b>advertising, publishing, web design, marketing, and multimedia production</b>.</p>
+
+<h4>Raster Graphics</h4>
+<p class="def"><b class="k">Raster graphics</b> (also known as <b class="k">bitmap graphics</b>) are digital images structured as a grid of individual-colored squares called <b class="k">pixels</b> (short for "<b>picture elements</b>").</p>
+<p>Think of it like a massive <b>mosaic or cross-stitch pattern</b>: every single square holds a specific color value, and when viewed from a distance, our eyes blend them together to form a coherent photograph or painting.</p>
+
+<h5>1. Core Anatomy &amp; Technical Mechanics</h5>
+<ul>
+<li><b class="k">The Pixel Grid</b>: a raster image is bound by a <b>fixed width and height in pixels</b>. Example: 1920 x 1080 means 1,920 pixels wide by 1,080 pixels high, totaling over 2 million individual data points.</li>
+<li><b class="k">Color Channels &amp; Bit Depth</b>: each pixel stores color data. In a standard <b>24-bit RGB</b> image, every pixel has <b>three channels</b> (Red, Green, Blue), each allocated <b>8 bits</b> (2<sup>8</sup> = <b>256 shades</b> per channel), allowing over <b>16.7 million</b> possible color combinations. Other formats: <b>Grayscale</b> (8-bit) and <b>CMYK</b> (used for printing, with 4 channels).</li>
+<li><b class="k">Resolution Dependency</b>: because raster images are mapped to a fixed pixel grid, they do not scale indefinitely.
+  <ul>
+  <li><b>Downscaling</b>: compressing an image drops pixels, which is generally seamless.</li>
+  <li><b>Upscaling (Interpolation)</b>: enlarging forces software to guess and "stretch" existing pixels or invent new ones using algorithms (like <b>Bilinear</b> or <b>Bicubic</b> interpolation), resulting in blurriness, artifacts, and <b>pixelation</b> (blocky, jagged edges).</li>
+  </ul></li>
+</ul>
+
+<h5>2. Common File Formats &amp; Use Cases</h5>
+<p>Different raster formats use different compression techniques:</p>
+<table class="tbl">
+<tr><th>Format</th><th>Compression type</th><th>Transparency</th><th>Primary use case</th></tr>
+<tr><td><b>JPEG / JPG</b></td><td>Lossy (discards invisible color data to reduce file size)</td><td>No</td><td>Standard web photography, digital cameras, social media uploads.</td></tr>
+<tr><td><b>PNG</b></td><td>Lossless (retains 100% of original pixel data)</td><td>Yes (Alpha channel)</td><td>Web graphics needing transparent backgrounds, UI wireframes, crisp line art/screenshots.</td></tr>
+<tr><td><b>WEBP</b></td><td>Both lossy and lossless (modern Google format)</td><td>Yes</td><td>High-performance web optimization (smaller files than JPEG/PNG at comparable quality).</td></tr>
+<tr><td><b>GIF</b></td><td>Lossless, but limited to 256 colors</td><td>Yes (binary transparency)</td><td>Animated loops, low-color retro graphics.</td></tr>
+<tr><td><b>RAW / TIFF</b></td><td>Uncompressed / proprietary lossless</td><td>Varies</td><td>Professional photography, printing, archival storage where zero data loss is required.</td></tr>
+</table>
+
+<h5>Lossy vs Lossless (slide notes)</h5>
+<table class="tbl">
+<tr><th></th><th>Lossy</th><th>Lossless</th></tr>
+<tr><td><b>Quality</b></td><td>Degrades slightly every time the file is compressed and saved again (<b>generation loss</b>)</td><td>Perfect preservation: <b>zero quality loss</b> however many times it is opened or re-saved</td></tr>
+<tr><td><b>Reversible?</b></td><td>Irreversible: once the data is removed, the original cannot be recovered</td><td>Fully reversible</td></tr>
+<tr><td><b>File size</b></td><td>Very small</td><td>Moderate to large</td></tr>
+</table>
+
+<div class="tip"><b>Memory trick (formats):</b> <b>J</b>PEG = <b>J</b>ust photos, lossy, no transparency. <b>P</b>NG = <b>P</b>erfect copy + transparent. <b>G</b>IF = <b>G</b>ot only 256 colors, animated. <b>W</b>EBP = <b>W</b>eb-optimized, both.</div>
+<div class="trap"><b>Exam traps:</b> JPEG is <b>lossy</b> and has <b>no</b> transparency; PNG is <b>lossless</b> and <b>has</b> transparency. GIF is lossless but <b>limited to 256 colors</b>. WEBP is the one that supports <b>both</b> lossy and lossless. Downscaling is generally seamless; <b>upscaling</b> causes pixelation. 24-bit RGB = 3 channels x 8 bits = <b>16.7 million</b> colors; CMYK has <b>4</b> channels.</div>
+`},
+
+vector: {
+  must: [
+    "Vector graphics = digital images constructed using mathematical formulas. The file stores instructions for drawing geometric shapes: lines, curves, angles, shapes, and colors.",
+    "Analogy: architectural blueprints or musical sheet music (raster = mosaic/cross-stitch).",
+    "Building blocks: Anchor Points (Nodes), Paths (lines and curves), Bezier Curves (control handles), Strokes and Fills.",
+    "Bezier curves are named after French engineer Pierre Bezier; control handles (tangent vectors) change slope, angle, and curvature.",
+    "Stroke = thickness, style, color of the outline path. Fill = solid color, gradient, or pattern inside a closed path.",
+    "Resolution independent: scales from a postage stamp to a skyscraper with zero pixelation or quality loss.",
+    "Formats: SVG (XML-based, for the web), AI (Adobe Illustrator), EPS (Encapsulated PostScript, print), PDF (can embed vector paths and raster elements).",
+    "Advantages: infinite scalability, tiny file sizes, non-destructive editing, DOM integration (SVG). Disadvantages: cannot achieve true photorealism, rendering overhead, file size grows with complexity, steeper learning curve, cross-platform rendering inconsistencies."
+  ],
+  html: `
+<h4>Vector Graphics</h4>
+<p class="def"><b class="k">Vector graphics</b>, unlike raster graphics (which rely on a fixed grid of colored pixels), are digital images constructed using <b class="k">mathematical formulas</b>. Instead of storing what color goes in every coordinate, a vector file stores <b>instructions telling the computer how to draw geometric shapes</b>: lines, curves, angles, shapes, and colors.</p>
+<p>Think of it like a set of <b>architectural blueprints</b> or <b>musical sheet music</b> rather than a finished photograph. Whether on a tiny smartphone screen or projected onto a massive billboard, the math recalculates instantly to render the lines with absolute clarity.</p>
+
+<h5>1. Core Anatomy &amp; Technical Mechanics</h5>
+<ul>
+<li><b class="k">Anchor Points (Nodes)</b>: the precise x, y coordinates on a plane where a path begins, ends, or changes direction.</li>
+<li><b class="k">Paths (Lines &amp; Curves)</b>: the geometric trajectory connecting anchor points. Straight lines or curved paths.</li>
+<li><b class="k">Bezier Curves</b>: named after French engineer <b>Pierre Bezier</b>; curves controlled by mathematical equations governed by <b>control handles (tangent vectors)</b>. Dragging the handles changes the slope, angle, and curvature of a path smoothly.</li>
+<li><b class="k">Strokes and Fills</b>:
+  <ul>
+  <li><b>Stroke</b>: the thickness, style, and color of the outline path.</li>
+  <li><b>Fill</b>: the solid color, gradient, or pattern contained inside a closed path.</li>
+  </ul></li>
+</ul>
+<h5>Why Resolution Independence Matters</h5>
+<p>Because vectors are pure mathematics (y = mx + b, curves via cubic polynomials, etc.), they are completely <b class="k">resolution-independent</b>. You can scale a vector logo down to the size of a postage stamp or up to fit the side of a skyscraper, and the edges stay perfectly crisp and sharp, with <b>zero pixelation or quality loss</b>.</p>
+
+<h5>2. Common File Formats &amp; Use Cases</h5>
+<table class="tbl">
+<tr><th>Format</th><th>Technical description</th><th>Primary use case</th></tr>
+<tr><td><b>SVG</b> (Scalable Vector Graphics)</td><td>An <b>XML-based</b> vector image format designed specifically for the web.</td><td>Website logos, UI icons, responsive web graphics, interactive charts. Because it is code, it can be styled with CSS and animated with JavaScript.</td></tr>
+<tr><td><b>AI</b> (Adobe Illustrator)</td><td>Proprietary working file format containing layers, guides, and editing history.</td><td>Designing vector artwork, branding packages, complex vector illustrations.</td></tr>
+<tr><td><b>EPS</b> (Encapsulated PostScript)</td><td>A legacy vector format used primarily for professional printing and cross-platform compatibility.</td><td>Sending print-ready assets to commercial printers and publishing houses.</td></tr>
+<tr><td><b>PDF</b> (Portable Document Format)</td><td>A universal document format that can natively embed both vector paths and raster elements.</td><td>Vector-based reports, architectural diagrams, vector charts, print documents.</td></tr>
+</table>
+
+<h5>3. Advantages and Limitations in IT and Design</h5>
+<p><b>Advantages:</b></p>
+<ol type="a">
+<li><b class="k">Infinite Scalability</b>: perfect for responsive design across mobile, tablet, and 4K desktop viewports.</li>
+<li><b class="k">Tiny File Sizes</b>: a few coordinate points and math formulas take mere kilobytes, whereas a high-resolution raster equivalent could be megabytes.</li>
+<li><b class="k">Non-Destructive Editing</b>: shapes, colors, and curves can be modified at any time without degrading the underlying image data.</li>
+<li><b class="k">DOM Integration (SVG)</b>: SVG code can be injected directly into HTML, so developers can change icon colors via CSS on hover or dark-mode toggles.</li>
+</ol>
+<p><b>Disadvantages:</b></p>
+<ol type="a">
+<li><b>Inability to achieve true photorealism</b>: built from points, lines, curves, and fills, so unsuited for continuous-tone, highly detailed imagery like photographs.</li>
+<li><b>High rendering overhead and performance bottlenecks</b>: SVGs can cause performance issues if not carefully managed (uses the processor to calculate paths, anti-aliasing, clips, and fills in real time).</li>
+<li><b>Exponential file size growth with complexity.</b></li>
+<li><b>Steeper authoring and editing learning curve</b>: requires a specialized skill set compared to raster editing.</li>
+<li><b>Cross-platform rendering inconsistencies</b>: unexpected visual differences across operating systems, browsers, or rendering engines.</li>
+</ol>
+
+<table class="tbl">
+<tr><th></th><th>Raster</th><th>Vector</th></tr>
+<tr><td>Built from</td><td>Grid of pixels</td><td>Mathematical formulas (points, paths, curves)</td></tr>
+<tr><td>Scaling</td><td>Loses quality when enlarged</td><td>Scales infinitely, always crisp</td></tr>
+<tr><td>Best for</td><td>Photographs</td><td>Logos, icons, illustrations</td></tr>
+<tr><td>Analogy</td><td>Mosaic / cross-stitch</td><td>Blueprint / sheet music</td></tr>
+</table>
+
+<div class="tip"><b>Memory trick (building blocks):</b> <b>A-P-B-S</b>: <b>A</b>nchor points, <b>P</b>aths, <b>B</b>ezier curves, <b>S</b>trokes and fills.</div>
+<div class="trap"><b>Exam traps:</b> Stroke = the <b>outline</b>; Fill = the <b>inside</b>. Vector is NOT good for photorealism (that is a raster strength). SVG is <b>XML-based</b> and works with CSS/JavaScript. PDF can embed <b>both</b> vector and raster. EPS is <b>legacy</b>, for professional printing. AI is <b>proprietary</b> (Adobe Illustrator).</div>
+`},
+
+typeclass: {
+  must: [
+    "Typography is not just text to be read: it is visual shape, structure, and emotion.",
+    "Anatomy of type: baseline, x-height, ascenders, descenders, serifs, terminal, counter, and cap height.",
+    "Serif = traditional, authoritative, readable in print (Times New Roman, Georgia). Sans-Serif = modern, clean, high readability on digital screens (Inter, Roboto, Helvetica).",
+    "Monospace = fixed-width character slots; coding environments and retro terminals (Fira Code, JetBrains Mono). Display & Script = decorative, expressive, low legibility in body text; hero sections and poster headers.",
+    "Kerning = adjusting the horizontal space between two specific, individual characters (letterforms) for balance, rhythm, and uniformity. Example pair: AV vs II.",
+    "Straight-sided letters (H, I, N, M) sit parallel with consistent spacing. Diagonal letters (A, V, W, Y) leave wide triangular gaps. Open/curved letters (O, C, T, P, F, L) leave negative space above or below.",
+    "Kerning pairs to fix: AV, AW, AY, VA, YA. Slide notes: r + n looks like m; c + l looks like d (clear becomes dear)."
+  ],
+  html: `
+<h4>III. Typography</h4>
+<p class="def"><b class="k">Typography</b> is not just text to be read: it is <b>visual shape, structure, and emotion</b>.</p>
+<p><b class="k">Anatomy of Type</b>: <b>baseline, x-height, ascenders, descenders, serifs, terminal, counter, and cap height</b>.</p>
+
+<h5>Type Classification</h5>
+<table class="tbl">
+<tr><th>Type</th><th>Feel / use</th><th>Examples</th></tr>
+<tr><td><b>Serif</b></td><td>Traditional, authoritative, readable in print</td><td>Times New Roman, Georgia</td></tr>
+<tr><td><b>Sans-Serif</b></td><td>Modern, clean, high readability on digital screens</td><td>Inter, Roboto, Helvetica</td></tr>
+<tr><td><b>Monospace</b></td><td>Fixed-width character slots; associated with coding environments and retro terminals</td><td>Fira Code, JetBrains Mono</td></tr>
+<tr><td><b>Display &amp; Script</b></td><td>Decorative, expressive, low legibility in body text; reserved for hero sections and poster headers</td><td>(none listed on the slide)</td></tr>
+</table>
+
+<h4>A. Kerning</h4>
+<p class="def"><b class="k">Kerning</b>: adjusting the space between individual letter pairs to create <b class="k">optical balance</b> (e.g., AV vs II).</p>
+<p>Kerning is the process of adjusting the <b>horizontal space between two specific, individual characters (letterforms)</b> to achieve a visual sense of <b>balance, rhythm, and uniformity</b>. Software calculates default spacing from font metrics, but uniform spacing often creates optical illusions of awkward gaps or cramped collisions depending on how character shapes sit next to each other. <b>Kerning fixes these optical imbalances.</b></p>
+
+<h5>The Core Problem: Geometry vs. Optical Perception</h5>
+<p>Letters are not uniform rectangular blocks; they are irregular geometric shapes composed of diagonals, curves, stems, and crossbars:</p>
+<ul>
+<li><b>Straight-sided letters</b> (H, I, N, M) sit parallel to each other, creating natural, consistent spacing.</li>
+<li><b>Diagonal letters</b> (A, V, W, Y) slope outward or inward, leaving <b>wide open triangular gaps</b> next to straight or other diagonal letters.</li>
+<li><b>Open/curved letters</b> (O, C, T, P, F, L) leave large areas of <b>negative space</b> above or below their crossbars and stems.</li>
+</ul>
+<h5>Slide notes</h5>
+<ul>
+<li><b>r n</b> becomes <b>m</b> (kerning).</li>
+<li><b>c l</b> becomes <b>d</b>: "clear" becomes "dear".</li>
+<li>Pairs that need kerning: <b>AV, AW, AY, VA, YA</b>.</li>
+</ul>
+
+<div class="tip"><b>Memory trick (type classes):</b> <b>Serif</b> = <b>S</b>tories in print (tradition). <b>Sans</b> = <b>S</b>creens (clean). <b>Mono</b> = <b>M</b>achine code. <b>Display/Script</b> = <b>D</b>ecor only (not body text).</div>
+<div class="trap"><b>Exam traps:</b> Kerning works on <b>two specific letters</b> (pair by pair), not a whole word. Diagonal letters are <b>A, V, W, Y</b>; straight-sided are <b>H, I, N, M</b>; open/curved are <b>O, C, T, P, F, L</b>. Sans-serif is for digital screens; serif is for print. Display and script have <b>low legibility</b> in body text.</div>
+`},
+
+tracklead: {
+  must: [
+    "Tracking (letter-spacing) = the uniform adjustment of horizontal space across an entire word, line, or block of text. Kerning = two specific letters only.",
+    "Positive (loose/expanded) tracking = airy, open, elegant, modern. Negative (tight/condensed) = dense, solid, heavy, punchy; used for large display headings. Normal = the font designer's default.",
+    "Rule: as type size goes up, tracking should go down; as type size goes down, tracking should go up.",
+    "Large headlines/logos (24pt to 72pt+): tight (negative) tracking. Body text (10pt to 14pt): normal or slightly loose. Tiny text/UI captions (8pt to 10pt): loose (positive). All-caps text: always add tracking.",
+    "Leading (pronounced \"led-ing\") = the vertical space between consecutive baselines of text. Named after the strips of lead alloy used in manual metal typesetting.",
+    "Leading is measured baseline to baseline, not from the bottom of one letter to the top of another. Optimal web leading is typically 1.4x to 1.6x font size.",
+    "Body text leading = 120% to 150% of font size (16pt font = 20pt to 24pt). Headlines (32pt+) = 100% to 110% or slight negative.",
+    "Short lines (30 to 45 characters) need tighter leading; long lines (75 to 90+ characters) need looser leading. Large x-height typefaces need more leading."
+  ],
+  html: `
+<h4>B. Tracking</h4>
+<p class="def"><b class="k">Tracking</b> (often referred to as <b class="k">letter-spacing</b>) is the <b>uniform adjustment of horizontal space across an entire word, line, or block of text</b>.</p>
+<p>Unlike kerning, which targets the optical gap between two individual letters (like AV), tracking affects <b>every single letter space equally</b> throughout the selected text. Think of it as stretching or compressing the breath between all characters uniformly.</p>
+<p><b>The core purpose: density and rhythm.</b> Tracking changes the overall texture, weight, and legibility of a text block by altering its density:</p>
+<ol type="a">
+<li><b class="k">Positive Tracking</b> (Loose / Expanded): letters spread farther apart. Adds a sense of airiness, openness, elegance, or modernity.</li>
+<li><b class="k">Negative Tracking</b> (Tight / Condensed): letters pulled closer together. Creates a dense, solid visual block, often used to make large display headings feel heavy, punchy, and cohesive.</li>
+<li><b class="k">Normal Tracking</b> (Default): the font designer's standard spacing, optimized for normal reading conditions.</li>
+</ol>
+
+<h5>Tracking Rule of Thumb Across Scale</h5>
+<p class="def">As type size goes <b>up</b>, tracking should go <b>down</b>; as type size goes <b>down</b>, tracking should go <b>up</b>.</p>
+<table class="tbl">
+<tr><th>Text</th><th>Size</th><th>Tracking</th><th>Why</th></tr>
+<tr><td><b>Large headlines &amp; logos</b></td><td>24pt to 72pt+</td><td><b>Tight (negative)</b></td><td>Large capitals create big gaps of negative space; pulling them closer prevents them feeling disconnected and gives a bold, impactful structure.</td></tr>
+<tr><td><b>Body text</b></td><td>10pt to 14pt</td><td><b>Normal or slightly loose</b></td><td>Read quickly in long blocks; squishing letters too tightly destroys legibility because shapes blur into one another.</td></tr>
+<tr><td><b>Tiny text / UI captions</b></td><td>8pt to 10pt</td><td><b>Loose (positive)</b></td><td>Small text on mobile screens or labels becomes illegible if characters crowd; a bit of positive tracking keeps letter shapes distinct.</td></tr>
+<tr><td><b>All-caps text</b></td><td>any</td><td><b>Always add tracking</b></td><td>Uppercase geometry creates immense visual density (e.g., READING VISUAL ARTS); a touch of tracking makes it easier to read and more sophisticated.</td></tr>
+</table>
+
+<h4>C. Leading</h4>
+<p class="def"><b class="k">Leading</b> (pronounced "<b>led-ing</b>"): vertical spacing between baselines. Optimal web leading is typically <b>1.4x to 1.6x</b> font size.</p>
+<p>The term comes from the era of <b>manual metal typesetting</b>, where printers inserted physical strips of <b>lead alloy</b> between rows of metal type to push the lines of text apart vertically.</p>
+
+<h5>The Core Anatomy: Baseline to Baseline</h5>
+<ol type="a">
+<li><b class="k">Baseline</b>: the invisible horizontal line upon which most letters sit (e.g., the bottom of H, m, x).</li>
+<li><b class="k">Descenders</b>: parts of lowercase letters that dip <b>below</b> the baseline (g, p, y, j, q).</li>
+<li><b class="k">Ascenders</b>: parts of lowercase letters that extend <b>above</b> the x-height (b, d, h, k, l).</li>
+<li><b>Leading measurement</b>: from the baseline of one line to the baseline of the line directly below it (not the space between the bottom of one letter and the top of another).</li>
+</ol>
+
+<h5>Why Leading Matters: Legibility and Eye Tracking</h5>
+<ul>
+<li><b>Too tight</b> (insufficient leading): descenders from the top line collide with ascenders from the bottom line (the tail of a g touching the loop of a b below). Lines look cramped, with dense visual noise. The eye struggles to find the start of the next line (a phenomenon known as <b>doubling</b>).</li>
+<li><b>Too loose</b> (excessive leading): lines become visually isolated <b>islands</b> rather than a cohesive paragraph block. The eye loses momentum moving down the page, slowing comprehension.</li>
+<li><b>Optimal leading</b>: creates a comfortable horizontal "river" for the eye to glide across and drop down to the next line.</li>
+</ul>
+
+<h5>Rules of Thumb: How to Set Leading</h5>
+<ol type="a">
+<li><b>The Standard Percentage Rule</b>
+  <ul>
+  <li><b>Body text</b>: <b>120% to 150%</b> of the font size. Example: a 16pt body font has optimal leading of 20pt to 24pt.</li>
+  <li><b>Headlines / display text (32pt+)</b>: tighter leading (<b>100% to 110%</b>) or even slight negative leading. Large letters have wide open counter spaces, so standard 140% leading makes headlines look like they are falling apart.</li>
+  </ul></li>
+<li><b>Line Length (Measure)</b>
+  <ul>
+  <li><b>Short lines (30 to 45 characters)</b>: tighter leading, because the eye does not travel far back to the left margin.</li>
+  <li><b>Long lines (75 to 90+ characters)</b>: looser leading, so the reader does not jump to the wrong line when sweeping back.</li>
+  </ul></li>
+<li><b>Typeface characteristics</b>: typefaces with <b>large x-heights</b> need <b>more leading</b>, because they take up more vertical space within the line.</li>
+</ol>
+
+<h5>Summary: Kerning vs Tracking vs Leading</h5>
+<table class="tbl">
+<tr><th>Term</th><th>What it adjusts</th><th>Scope</th><th>Primary design goal</th></tr>
+<tr><td><b>Kerning</b></td><td>Space between two specific letters (A and V)</td><td>Localized / pair-by-pair</td><td>Fixes optical anomalies and jagged gaps</td></tr>
+<tr><td><b>Tracking</b></td><td>Space across all letters in a word or block</td><td>Global / paragraph-wide</td><td>Controls overall density, mood, and legibility at different scales</td></tr>
+<tr><td><b>Leading</b></td><td>Vertical space between lines of text</td><td>Vertical layout</td><td>Prevents lines from colliding and controls vertical rhythm</td></tr>
+</table>
+
+<div class="tip"><b>Memory trick (the three):</b> <b>K</b>erning = <b>K</b>ouples (a pair of letters). <b>T</b>racking = <b>T</b>ogether (all letters). <b>L</b>eading = <b>L</b>ines (vertical gap between lines). Bigger type = tighter tracking; smaller type = looser tracking.</div>
+<div class="trap"><b>Exam traps:</b> Tracking is <b>uniform</b> across all letters; kerning is <b>pair by pair</b>. Leading is measured <b>baseline to baseline</b>. Large headings get <b>tight</b> tracking and <b>100% to 110%</b> leading; body gets <b>120% to 150%</b>. <b>All-caps</b> always needs added tracking. Tiny captions need <b>loose</b> tracking.</div>
+`},
+
+csstype: {
+  must: [
+    "Tracking in CSS = letter-spacing. Leading in CSS = line-height. Units: px, em, rem.",
+    "Print/graphic design (Figma, InDesign, Illustrator): the parameter is Leading, set in absolute points (pt or px), e.g., 16pt font with 24pt leading. Web (CSS): line-height, set as a unitless multiplier, percentage, or pixel value; unitless is best practice, e.g., font-size: 16px; line-height: 1.5.",
+    "Always use unitless line-height (1.5) instead of fixed pixels (24px): unitless values are inherited proportionally by child elements, preventing line overlaps when child text changes size.",
+    "Risky: line-height: 1.5rem or line-height: 150%. A child with a different font size inherits a rigid height that does not match its text, causing overlap or awkward spread.",
+    "Use rem for almost everything: font-size, margins/padding, line heights, container widths. 1 rem = 16px; 1.5 rem = 24px; 2 rem = 32px. Scaling the root font size scales the whole site proportionally (accessibility).",
+    "Use em for local component sizing (padding or margins inside a button or icon badge) so internal padding scales when the font-size changes.",
+    "px = the smallest single point of light on a display; an absolute length unit in CSS, 1/96th of an inch at an idealized viewing distance.",
+    "SVG logo: save the file as logo.svg and show it with an img tag; the vector stays sharp at any size."
+  ],
+  html: `
+<h4>Implementation in Web Development &amp; CSS</h4>
+<p>In modern web design, <b class="k">tracking</b> is controlled using the CSS property <code>letter-spacing</code>. Depending on the design tool or framework, it is written in <b>pixels (px), ems (em), or rems (rem)</b>.</p>
+<pre class="code"><code>/* Bold uppercase hero header with loose tracking */
+h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;   /* expands letter spacing proportionally */
+}
+
+/* Tightening tracking for a massive, heavy display title */
+.hero-title {
+  font-size: 5rem;
+  letter-spacing: -0.03em;  /* pulls large letters slightly closer */
+}
+
+/* Breathing room for small uppercase metadata or UI tags */
+.tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}</code></pre>
+
+<h5>Technical Implementation in CSS vs. Desktop Publishing</h5>
+<table class="tbl">
+<tr><th>Environment</th><th>Parameter name</th><th>How it functions</th><th>Example value</th></tr>
+<tr><td><b>Print / Graphic Design</b> (Figma, InDesign, Illustrator)</td><td><b>Leading</b></td><td>Set in absolute points (pt or px) representing baseline-to-baseline distance.</td><td>16pt font with 24pt leading</td></tr>
+<tr><td><b>Web Development</b> (CSS)</td><td><b>line-height</b></td><td>Set as a unitless multiplier, percentage, or pixel value. <b>Unitless is best practice.</b></td><td><code>font-size: 16px; line-height: 1.5;</code></td></tr>
+</table>
+
+<h5>CSS Best Practices</h5>
+<pre class="code"><code>/* Body text: unitless multiplier (1.5 x font size = 24px) */
+p {
+  font-size: 1rem;     /* 16px */
+  line-height: 1.5;    /* computes to 24px leading */
+}
+
+/* Big display headline: tighter vertical leading */
+h1 {
+  font-size: 3.5rem;   /* 56px */
+  line-height: 1.1;    /* computes to ~61.6px leading */
+}</code></pre>
+<div class="tip"><b>Pro tip:</b> always use <b class="k">unitless</b> values (<code>line-height: 1.5</code>) instead of fixed pixels (<code>line-height: 24px</code>). Unitless values are inherited proportionally by child elements, preventing line overlaps if child text changes font size.</div>
+<p><b class="k">Unitless values</b> in CSS are numbers written without any unit attached. The most famous use is <code>line-height: 1.5</code>. It passes down a pure multiplier to child elements: every element multiplies <b>its own font-size</b> by 1.5 to calculate its line-height. If a child has a smaller or larger font size, its line height scales automatically and safely.</p>
+<p><b>Risky:</b> <code>line-height: 1.5rem</code> or <code>line-height: 150%</code>. If a child element has a different font size, it inherits a rigid height that does not match its text, often causing text to overlap or spread out awkwardly.</p>
+
+<h5>rem, em, and px</h5>
+<ul>
+<li>Use <b class="k">rem</b> for almost everything by default: font-size, layout margins/padding, line heights, and container widths. This preserves <b>accessibility</b>: scaling the root font size (e.g., when users zoom text) scales the entire site proportionally.
+  <ul><li><b>1 rem = 16px</b>; <b>1.5 rem = 24px</b>; <b>2 rem = 32px</b></li></ul></li>
+<li>Use <b class="k">em</b> for <b>local component sizing</b>: padding or margins inside a button or icon badge, so when you change the button's font-size its internal padding scales automatically.</li>
+<li><b class="k">px</b> (pixel): the smallest single point or physical dot of light that can make up an image or text on a display. In CSS a pixel is an <b>absolute length unit</b>: 1/96th of an inch relative to an idealized viewing distance.</li>
+</ul>
+<p><b>Example</b> combining the ideas:</p>
+<pre class="code"><code>h1 {
+  font-size: 3.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.30em;
+  line-height: 1.1;
+}</code></pre>
+
+<h5>Typography with SVG</h5>
+<p>The sample page styles a <b>.tag</b> (small, uppercase, gray, bold, letter-spacing 0.08em), a <b>.hero-title</b> (5rem, bold, letter-spacing -0.03em), an <b>h1</b> (3.5rem, uppercase, letter-spacing 0.30em, line-height 1.1), and a <b>p</b> (1rem, max-width 800px, centered). Note that the paragraph on the slide uses <code>line-height: 3.5</code>, which is far too loose: that is the "too loose" leading problem the activity asks you to fix.</p>
+<p>An inline SVG uses a <code>viewBox</code> and shapes such as <code>&lt;rect&gt;</code>, <code>&lt;circle&gt;</code>, <code>&lt;polygon&gt;</code>, and <code>&lt;text&gt;</code>:</p>
+<pre class="code"><code>&lt;svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"&gt;
+  &lt;rect width="300" height="200" fill="#f4f4f4"/&gt;
+  &lt;circle cx="150" cy="80" r="50" fill="#4CAF50"/&gt;
+  &lt;polygon points="150,40 190,90 110,90" fill="#2196F3"/&gt;
+  &lt;text x="150" y="160" text-anchor="middle"
+        font-size="20" fill="#333"&gt;SVG Graphic&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+<p>The <b>logo</b> example: a blue background circle (r=140, fill #2196F3), a white decorative ring (<code>fill="none" stroke="white" stroke-width="8"</code>), and a white bold letter <b>F</b> centered with <code>text-anchor="middle"</code>. <b>Save this file in Notepad as logo.svg</b>, then show it in the page with <code>&lt;img src="logo.svg" alt="Logo" class="logo"&gt;</code> inside a <code>.logo-container</code> (width 50%, margin auto) with the logo at <code>width:100%; height:auto</code>.</p>
+
+<h5>Activities</h5>
+<ul>
+<li><b>Critique</b> the given pictures in terms of typography.</li>
+<li><b>Group work (2 or 3 members)</b>: modify <b>index.html</b> by resizing the font height, sizing, etc., observing <b>kerning, leading, tracking</b>. Also use an <b>SVG logo</b> of your choice.</li>
+</ul>
+
+<div class="tip"><b>Memory trick (units):</b> <b>rem</b> = <b>R</b>oot (whole site, accessibility). <b>em</b> = <b>E</b>lement (local component). <b>px</b> = absolute (1/96 inch). Tracking = <code>letter-spacing</code>; leading = <code>line-height</code>.</div>
+<div class="trap"><b>Exam traps:</b> Best practice for line-height is <b>unitless</b> (1.5), NOT <code>1.5rem</code>, <code>150%</code>, or <code>24px</code>. Use <b>rem</b> for almost everything and <b>em</b> for local component sizing. 1 rem = 16px by default. Print calls it <b>leading</b>; CSS calls it <b>line-height</b>.</div>
+`},
+
+cgtypes: {
+  must: [
+    "Computer-generated art = artwork created with the assistance of computers, software, or algorithms.",
+    "Five types: Digital Painting, Vector Art, 3D Art, Algorithmic Art, Generative Art.",
+    "Digital painting = made with drawing tablets and software (Photoshop, Procreate). The artist uses a stylus like a brush or pencil, with the screen as the digital canvas.",
+    "Vector art = uses mathematical equations; scalable, high quality at any rate. Digital graphics made from geometric formulas (points, lines, curves, shapes on a Cartesian plane) rather than a grid of pixels.",
+    "3D art = created through modeling software; used in architecture, movies, video games (Blender, Maya, Autodesk 3ds Max).",
+    "Algorithmic art = generated using mathematical formulas or code.",
+    "Generative art = artwork generated through automated systems: uses rules, relies on randomness, produces unique results (fractals, procedural landscapes, AI-generated imagery)."
+  ],
+  html: `
+<h4>II. Computer Generated Art</h4>
+<p class="def"><b class="k">Computer-generated art</b> refers to artwork created with the assistance of <b class="k">computers, software, or algorithms</b>.</p>
+
+<h5>Types of Computer-Generated Art</h5>
+<table class="tbl">
+<tr><th>#</th><th>Type</th><th>What it is</th><th>Examples</th></tr>
+<tr><td>1</td><td><b>Digital Painting</b></td><td>Created using <b>drawing tablets and software</b>.</td><td>Photoshop, Procreate</td></tr>
+<tr><td>2</td><td><b>Vector Art</b></td><td>Uses <b>mathematical equations</b>. Scalable, high quality at any rate.</td><td></td></tr>
+<tr><td>3</td><td><b>3D Art</b></td><td>Created through <b>modeling software</b>. Used in architecture, movies, video games.</td><td>Blender, Maya, Autodesk 3ds Max</td></tr>
+<tr><td>4</td><td><b>Algorithmic Art</b></td><td>Generated using <b>mathematical formulas or code</b>.</td><td></td></tr>
+<tr><td>5</td><td><b>Generative Art</b></td><td>Artwork generated through <b>automated systems</b>. <b>Uses rules</b>, <b>relies on randomness</b>, <b>produces unique results</b>.</td><td>Fractals, procedural landscapes, AI-generated imagery</td></tr>
+</table>
+
+<h5>Digital Painting</h5>
+<p><b class="k">Digital painting</b> uses computer software such as <b>Adobe Photoshop</b> with a <b>graphics tablet and stylus pen</b>. An artist operates the stylus like a <b>brush or pencil</b> to execute illustration and painting techniques within a software program, using a computer screen or tablet as the <b>digital canvas</b>.</p>
+
+<h5>Vector Art</h5>
+<p><b class="k">Vector art</b> is digital graphics made from <b>geometric formulas</b>, such as <b>points, lines, curves, and shapes on a Cartesian plane</b>, rather than a grid of pixels.</p>
+
+<h5>3D Art</h5>
+<p><b class="k">3D art</b> is created through <b>modeling software</b> and used in architecture, movies, and video games (e.g., <b>Blender, Maya, Autodesk 3ds Max</b>). In the slides, 3D scenes are created and animated with Blender's Python module (<code>bpy</code>): see the next topic.</p>
+
+<h5>Algorithmic vs Generative Art</h5>
+<ul>
+<li><b class="k">Algorithmic art</b>: generated using mathematical formulas or code. The slide examples are 100 random colored circles and a color spiral.</li>
+<li><b class="k">Generative art</b>: artwork generated through automated systems that <b>use rules</b>, <b>rely on randomness</b>, and <b>produce unique results</b>. The slide examples are a fractal tree, a colorful fractal tree, the Sierpinski triangle, and a procedural landscape.</li>
+</ul>
+
+<div class="tip"><b>Memory trick (the five):</b> <b>D-V-3-A-G</b>: <b>D</b>igital painting, <b>V</b>ector, <b>3</b>D, <b>A</b>lgorithmic, <b>G</b>enerative. Generative = <b>R-R-U</b>: <b>R</b>ules, <b>R</b>andomness, <b>U</b>nique results.</div>
+<div class="trap"><b>Exam traps:</b> Digital painting = tablet + software (Photoshop, Procreate). 3D art = modeling software (Blender, Maya, 3ds Max). Algorithmic = <b>formulas or code</b>; generative = <b>automated systems with rules and randomness</b> (unique results). Vector art uses <b>mathematical equations</b>, not pixels. AI-generated imagery is listed under <b>generative</b> art.</div>
+`},
+
+cgcode: {
+  must: [
+    "3D animation in Blender uses Python (import bpy). Steps: delete existing objects, add a primitive (cube or UV sphere), insert keyframes (keyframe_insert), then set frame_start and frame_end.",
+    "Rotating cube: rotation_euler from (0,0,0) at frame 1 to (0,0,math.radians(360)) at frame 100: a 360-degree rotation around the Z-axis.",
+    "Bouncing ball: UV sphere with location keyframes at frames 1, 25, 50, 75, 100, moving between z = 0 and z = 5.",
+    "Spiral motion: for frame in range(1, 201), angle = frame * 0.1; x = cos(angle) * 5, y = sin(angle) * 5, z = frame * 0.03, with a keyframe on each frame.",
+    "Algorithmic art examples (matplotlib): 100 random colored circles (random.uniform for position and radius, random.random for RGB color, alpha=0.5, black background); color spiral of 1000 points (angle = i * 0.1, radius = 0.1 * i).",
+    "Generative art examples: Fractal Tree (recursive draw_tree, branch angle -20 and +20, length * 0.75, depth - 1, stops when depth == 0); Colorful Fractal Tree (random colors, angle 25); Sierpinski Triangle (50,000 points, move halfway to a random vertex); Procedural Landscape (random terrain smoothed by averaging neighbors, 8 times).",
+    "Activity: create a simple logo/design/image using Digital Painting, Algorithmic Art, or Generative Art, in pairs or groups of three."
+  ],
+  html: `
+<h4>3D Art with Blender (Python <code>bpy</code>)</h4>
+<p>Blender is scripted with Python. Every example starts with <code>import bpy</code>: delete existing objects, add a primitive, insert <b class="k">keyframes</b>, then set the frame range.</p>
+
+<h5>1. Rotating cube</h5>
+<ul>
+<li>Delete existing objects, then add a <b>cube</b> at (0, 0, 0).</li>
+<li><b>Frame 1</b>: <code>rotation_euler = (0, 0, 0)</code>, keyframe on <code>"rotation_euler"</code>.</li>
+<li><b>Frame 100</b>: <code>rotation_euler = (0, 0, math.radians(360))</code>: a full <b>360-degree rotation around the Z-axis</b>.</li>
+<li><code>frame_start = 1</code>, <code>frame_end = 100</code>. Prints "Animation created!".</li>
+</ul>
+<pre class="code"><code>bpy.ops.mesh.primitive_cube_add(location=(0, 0, 0))
+cube = bpy.context.object
+cube.rotation_euler = (0, 0, 0)
+cube.keyframe_insert(data_path="rotation_euler", frame=1)
+cube.rotation_euler = (0, 0, math.radians(360))
+cube.keyframe_insert(data_path="rotation_euler", frame=100)</code></pre>
+
+<h5>2. Bouncing Ball Animation</h5>
+<ul>
+<li>Creates a <b>UV sphere</b> (radius=1) at (0, 0, 0).</li>
+<li>Keyframes on <code>"location"</code>: frame 1 = (0,0,0), frame 25 = (0,0,5), frame 50 = (0,0,0), frame 75 = (0,0,5), frame 100 = (0,0,0). The ball moves up and down along the <b>Z-axis</b> (0 to 5).</li>
+<li>Frame range 1 to 100.</li>
+</ul>
+
+<h5>3. Spiral Motion Animation</h5>
+<ul>
+<li>Creates a UV sphere with <b>radius=0.5</b>.</li>
+<li>A <code>for</code> loop over <code>range(1, 201)</code>: <code>angle = frame * 0.1</code>; location = (<code>cos(angle) * 5</code>, <code>sin(angle) * 5</code>, <code>frame * 0.03</code>); a keyframe is inserted on every frame. The sphere moves in a circle of radius 5 while rising, which forms a <b>spiral</b>.</li>
+<li>Frame range 1 to 200.</li>
+</ul>
+
+<h4>Algorithmic Art (Python + matplotlib)</h4>
+<h5>100 Random Colored Circles</h5>
+<ul>
+<li>Figure size 8 x 8; loop 100 times.</li>
+<li><b>Random position</b>: <code>random.uniform(0, 100)</code> for x and y. <b>Random radius</b>: <code>random.uniform(1, 10)</code>. <b>Random RGB color</b>: three <code>random.random()</code> values.</li>
+<li><code>plt.Circle(...)</code> with <code>alpha=0.5</code> (transparency); <code>ax.add_artist(circle)</code>.</li>
+<li>Axes limits 0 to 100, <code>set_aspect('equal')</code>, <b>black background</b> for better contrast. Title: "Computer-Generated Art: 100 Random Colored Circles".</li>
+</ul>
+<h5>Color Spiral</h5>
+<ul>
+<li>Loop of <b>1000</b> points: <code>angle = i * 0.1</code>, <code>radius = 0.1 * i</code>; <code>x = radius * cos(angle)</code>, <code>y = radius * sin(angle)</code>.</li>
+<li>Uses <code>plt.scatter</code> with a color built from <code>sin(i/20)**2</code>, <code>cos(i/30)**2</code>, <code>sin(i/40)**2</code>; size <code>s = i/10 + 1</code>; <code>alpha=0.8</code>; <code>plt.axis("off")</code>.</li>
+</ul>
+
+<h4>Generative Art (Python + matplotlib)</h4>
+<h5>Fractal Tree</h5>
+<ul>
+<li>A <b>recursive</b> function <code>draw_tree(x, y, angle, length, depth)</code>. It returns when <code>depth == 0</code> (the <b>base case</b>).</li>
+<li>It calculates the branch endpoint with <code>cos</code> and <code>sin</code> of the angle, draws the branch (green, <code>linewidth=depth</code>), then calls itself twice: <b>angle - 20</b> and <b>angle + 20</b>, with <b>length * 0.75</b> and <b>depth - 1</b>.</li>
+<li>Called as <code>draw_tree(0, 0, 90, 100, 10)</code>: starts at the bottom center, pointing up (90 degrees), length 100, depth 10.</li>
+</ul>
+<h5>Colorful Fractal Tree</h5>
+<ul><li>Same tree, but each branch gets a <b>random color</b> and the branching angle is <b>25</b> degrees (angle - 25 and angle + 25). Because of the randomness, every run produces a <b>unique</b> picture. Figure size 10 x 10.</li></ul>
+<h5>Sierpinski Triangle (the chaos game)</h5>
+<ul>
+<li>Triangle vertices: (0, 0), (1, 0), (0.5, 0.866). Start at (0.25, 0.25).</li>
+<li>Repeat <b>50,000</b> times: choose a <b>random vertex</b> and move <b>halfway</b> toward it: <code>x = (x + vx) / 2</code>, <code>y = (y + vy) / 2</code>. Plot the points (blue, <code>s=0.1</code>).</li>
+</ul>
+<h5>Procedural Landscape</h5>
+<ul>
+<li>200 x 200 terrain from <code>np.random.rand(height, width)</code> (random numbers).</li>
+<li><b>Smooth</b> it 8 times by averaging each cell with its four neighbors (<code>np.roll</code> up, down, left, right, divided by 5).</li>
+<li>Display with <code>plt.imshow(terrain, cmap='terrain')</code> and a colorbar labeled <b>Elevation</b>.</li>
+</ul>
+
+<h5>Activity</h5>
+<p>Use any tool or application to create a simple <b>logo/design/image</b> using either <b>Digital Painting, Algorithmic Art, or Generative Art</b>. Work in a <b>pair or group of three</b>. Send the image by email with the subject header <b>RVA_CompGen_18Nov26_&lt;surname1&gt;_&lt;surname2&gt;_&lt;surname3&gt;</b>; the filename uses the same pattern.</p>
+
+<div class="tip"><b>Memory trick (which is which):</b> Circles and spiral = <b>algorithmic</b> (formulas/code). Trees, Sierpinski triangle, landscape = <b>generative</b> (rules + randomness, fractals, procedural). Blender <code>bpy</code> = <b>3D</b>. Tree numbers: <b>20</b> degrees, <b>0.75</b> length, <b>depth 10</b>; colorful tree uses <b>25</b>.</div>
+<div class="trap"><b>Exam traps:</b> The fractal tree stops when <b>depth == 0</b>. Sierpinski moves <b>halfway</b> (divide by 2) to a <b>random vertex</b>, 50,000 times. The landscape is smoothed <b>8</b> times. Bouncing ball moves <b>up and down (Z)</b> between 0 and 5; the cube <b>rotates 360 degrees</b> around Z over 100 frames; the spiral runs 200 frames. Fractals, procedural landscapes, and AI-generated imagery are all <b>generative</b>.</div>
+`}
+
+});
+
+/* Glossary / flashcard terms for Lessons 3 and 4 (appended) */
+window.FACTS.push(
+  // raster
+  ["raster","Digital Illustration, Graphic Design, & Typography","The creative process of producing visual content for communication, branding, and artistic expression.",["digital illustration graphic design and typography"]],
+  ["raster","Digital illustration","Creating artwork and images.",["digital illustration"]],
+  ["raster","Graphic design","Organizing visual elements to convey messages effectively."],
+  ["raster","Typography (definition)","Selecting and arranging fonts to enhance readability and visual appeal; visual shape, structure, and emotion."],
+  ["raster","Raster graphics","Also known as bitmap graphics: digital images structured as a grid of individual-colored squares called pixels.",["bitmap graphics","raster graphic","bitmap","raster"]],
+  ["raster","Pixel","Short for \"picture element\": one individual-colored square in a raster image's grid.",["pixels","picture element"]],
+  ["raster","24-bit RGB","Three channels (Red, Green, Blue), 8 bits each; 256 shades per channel, over 16.7 million colors.",["24 bit rgb","rgb"]],
+  ["raster","CMYK","Color format used for printing, with 4 channels.",["cmyk"]],
+  ["raster","Interpolation","Upscaling method where software guesses and stretches pixels using algorithms such as Bilinear or Bicubic, causing blurriness, artifacts, and pixelation.",["upscaling"]],
+  ["raster","Pixelation","Blocky, jagged edges that appear when a raster image is enlarged.",["pixelated"]],
+  ["raster","JPEG / JPG","Lossy raster format with no transparency; used for web photography, digital cameras, and social media uploads.",["jpeg","jpg"]],
+  ["raster","PNG","Lossless raster format with transparency (alpha channel); web graphics with transparent backgrounds, UI wireframes, crisp line art and screenshots.",["png"]],
+  ["raster","WEBP","Modern Google raster format that is both lossy and lossless, with transparency; smaller files than JPEG/PNG at comparable quality.",["webp"]],
+  ["raster","GIF","Lossless raster format limited to 256 colors, with binary transparency; animated loops and low-color retro graphics.",["gif"]],
+  ["raster","RAW / TIFF","Uncompressed / proprietary lossless raster formats for professional photography, printing, and archival storage.",["raw","tiff","raw tiff"]],
+  ["raster","Lossy","Compression that degrades quality slightly every time the file is saved again (generation loss); irreversible; very small file.",["lossy compression"]],
+  ["raster","Lossless","Compression with perfect preservation: zero quality loss however many times it is re-saved; fully reversible; moderate to large file.",["lossless compression"]],
+  ["raster","Generation loss","Slight quality degradation each time a lossy file is compressed and saved again.",[]],
+  // vector
+  ["vector","Vector graphics","Digital images constructed using mathematical formulas; the file stores instructions for drawing lines, curves, angles, shapes, and colors.",["vector","vector graphic"]],
+  ["vector","Anchor points (nodes)","The precise x, y coordinates where a path begins, ends, or changes direction.",["anchor point","anchor points","nodes","node"]],
+  ["vector","Paths","The geometric trajectory (straight or curved) connecting anchor points.",["path"]],
+  ["vector","Bezier curves","Curves controlled by mathematical equations and control handles (tangent vectors); named after French engineer Pierre Bezier.",["bezier curve","bezier","bézier curves"]],
+  ["vector","Stroke","The thickness, style, and color of the outline path.",[]],
+  ["vector","Fill","The solid color, gradient, or pattern contained inside a closed path.",[]],
+  ["vector","Resolution independence","Vectors are pure mathematics, so they scale from postage stamp to skyscraper with zero pixelation or quality loss.",["resolution independent"]],
+  ["vector","SVG","Scalable Vector Graphics: an XML-based vector format designed for the web; logos, UI icons, responsive graphics, interactive charts; styled with CSS, animated with JavaScript.",["scalable vector graphics"]],
+  ["vector","AI (Adobe Illustrator)","Proprietary vector working file with layers, guides, and editing history; used for vector artwork and branding packages.",["adobe illustrator","ai file"]],
+  ["vector","EPS","Encapsulated PostScript: a legacy vector format for professional printing and cross-platform compatibility.",["encapsulated postscript"]],
+  ["vector","PDF","Portable Document Format: a universal format that can embed both vector paths and raster elements.",["portable document format"]],
+  // typeclass
+  ["typeclass","Anatomy of type","Baseline, x-height, ascenders, descenders, serifs, terminal, counter, and cap height.",[]],
+  ["typeclass","Serif (Lesson 3)","Traditional, authoritative, readable in print; e.g., Times New Roman, Georgia.",["serif"]],
+  ["typeclass","Sans-Serif (Lesson 3)","Modern, clean, high readability on digital screens; e.g., Inter, Roboto, Helvetica.",["sans serif","sans-serif"]],
+  ["typeclass","Monospace","Fixed-width character slots; associated with coding environments and retro terminals; e.g., Fira Code, JetBrains Mono.",["mono space"]],
+  ["typeclass","Display & Script (Lesson 3)","Decorative, expressive, low legibility in body text; reserved for hero sections and poster headers.",["display and script"]],
+  ["typeclass","Kerning","Adjusting the horizontal space between two specific, individual letters to create optical balance, rhythm, and uniformity (e.g., AV vs II).",[]],
+  ["typeclass","Optical balance","The goal of kerning: fixing awkward gaps or cramped collisions caused by the shapes of letters.",[]],
+  // tracklead
+  ["tracklead","Tracking","Also called letter-spacing: the uniform adjustment of horizontal space across an entire word, line, or block of text.",["letter spacing","letter-spacing"]],
+  ["tracklead","Positive tracking","Loose / expanded: letters spread farther apart; airy, open, elegant, modern.",["loose tracking","expanded tracking"]],
+  ["tracklead","Negative tracking","Tight / condensed: letters pulled closer; dense, solid, heavy, punchy; for large display headings.",["tight tracking","condensed tracking"]],
+  ["tracklead","Normal tracking","The font designer's standard spacing optimized for normal reading conditions.",["default tracking"]],
+  ["tracklead","Tracking rule of thumb","As type size goes up, tracking should go down; as type size goes down, tracking should go up.",[]],
+  ["tracklead","Leading","Pronounced \"led-ing\": the vertical space between consecutive baselines of text; from strips of lead alloy in metal typesetting.",["line spacing"]],
+  ["tracklead","Baseline","The invisible horizontal line on which most letters sit (e.g., the bottom of H, m, x).",[]],
+  ["tracklead","Descenders","Parts of lowercase letters that dip below the baseline (g, p, y, j, q).",["descender"]],
+  ["tracklead","Ascenders","Parts of lowercase letters that extend above the x-height (b, d, h, k, l).",["ascender"]],
+  ["tracklead","Doubling","When leading is too tight, the eye struggles to find the start of the next line when sweeping back from right to left.",[]],
+  ["tracklead","Measure","Line length; short lines (30 to 45 characters) need tighter leading, long lines (75 to 90+) need looser leading.",["line length"]],
+  // csstype
+  ["csstype","letter-spacing","The CSS property that controls tracking.",["letter spacing"]],
+  ["csstype","line-height","The CSS property that controls leading; best practice is a unitless value such as 1.5.",["line height"]],
+  ["csstype","Unitless value","A number written without any unit (e.g., line-height: 1.5); inherited as a pure multiplier of each element's own font size.",["unitless","unitless values"]],
+  ["csstype","rem","Use for almost everything by default (font-size, margins/padding, line heights, container widths); preserves accessibility. 1 rem = 16px.",[]],
+  ["csstype","em","Use for local component sizing, such as padding inside a button, so it scales with the component's font-size.",[]],
+  ["csstype","px (pixel)","The smallest single point of light on a display; an absolute length unit in CSS, 1/96th of an inch.",["px","pixel (css)"]],
+  // cgtypes
+  ["cgtypes","Computer-generated art","Artwork created with the assistance of computers, software, or algorithms.",["computer generated art"]],
+  ["cgtypes","Digital painting","Art created using drawing tablets and software such as Photoshop and Procreate; the stylus acts like a brush or pencil.",[]],
+  ["cgtypes","Vector art","Digital graphics made from geometric formulas (points, lines, curves, shapes on a Cartesian plane) rather than pixels; scalable, high quality at any rate.",[]],
+  ["cgtypes","3D art","Art created through modeling software; used in architecture, movies, video games; e.g., Blender, Maya, Autodesk 3ds Max.",["3d art","three d art"]],
+  ["cgtypes","Algorithmic art","Art generated using mathematical formulas or code.",[]],
+  ["cgtypes","Generative art","Artwork generated through automated systems: uses rules, relies on randomness, produces unique results; e.g., fractals, procedural landscapes, AI-generated imagery.",[]],
+  // cgcode
+  ["cgcode","bpy","The Blender Python module used in the slides to create and animate 3D objects.",["blender python"]],
+  ["cgcode","Keyframe","A frame where an object's property (e.g., location or rotation) is recorded; inserted with keyframe_insert.",["keyframes","keyframe_insert"]],
+  ["cgcode","Fractal tree","Generative art made by a recursive function that draws a branch, then two smaller branches (angle - 20 and + 20, length x 0.75, depth - 1) until depth is 0.",[]],
+  ["cgcode","Sierpinski triangle","Generative art made by repeatedly moving halfway to a randomly chosen triangle vertex (50,000 points).",["sierpiński triangle","sierpinski"]],
+  ["cgcode","Procedural landscape","Generative art: random terrain smoothed by averaging neighbors (8 times) and shown with the terrain colormap.",["procedural landscapes"]]
+);
