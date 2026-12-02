@@ -1546,3 +1546,353 @@ window.FACTS.push(
   ["cgcode","Sierpinski triangle","Generative art made by repeatedly moving halfway to a randomly chosen triangle vertex (50,000 points).",["sierpiński triangle","sierpinski"]],
   ["cgcode","Procedural landscape","Generative art: random terrain smoothed by averaging neighbors (8 times) and shown with the terrain colormap.",["procedural landscapes"]]
 );
+
+/* ===== Lesson 5: Multimedia Art (Multimedia Art slides). Appended; earlier items keep their positions ===== */
+window.LESSONS[5] = { name: "Multimedia Art", short: "Lesson 5" };
+
+window.TOPICS.push(
+  { id: "mmintro",   lesson: 5, icon: "🎞️", name: "What is Multimedia Art? Media Elements" },
+  { id: "mmtypes",   lesson: 5, icon: "🗂️", name: "Types of Multimedia Art" },
+  { id: "mmanim",    lesson: 5, icon: "🎬", name: "Animation & Interactive Installations" },
+  { id: "mmfilm",    lesson: 5, icon: "🎥", name: "Digital Cinematography & Branding" },
+  { id: "mmgraphic", lesson: 5, icon: "🖌️", name: "Graphic Design" },
+  { id: "mmweb",     lesson: 5, icon: "🖱️", name: "Web & User Interface Design" },
+  { id: "mmgame",    lesson: 5, icon: "🎮", name: "Game Design" },
+  { id: "mmapps",    lesson: 5, icon: "📸", name: "Photography, Applications, Advantages & Challenges" }
+);
+
+Object.assign(window.NOTES, {
+
+mmintro: {
+  must: [
+    "Multimedia art combines visual art with non-visual sensory and digital elements (sound, motion, light, and interactive code) to create an immersive, time-based experience.",
+    "Multimedia Art = a form of art that combines multiple media elements to create a unified artistic experience.",
+    "The 6 media elements: Text, Graphics and Images, Audio, Video, Animation, Interactive content.",
+    "Instead of relying on a single medium like painting or sculpture, multimedia art integrates various forms of communication and technology."
+  ],
+  html: `
+<h4>I. Multimedia Art</h4>
+<p class="def"><b class="k">Multimedia art</b> combines <b class="k">visual art</b> with <b class="k">non-visual sensory and digital elements</b>, such as <b>sound, motion, light, and interactive code</b>, to create an <b class="k">immersive, time-based experience</b>.</p>
+<p>Multimedia Art is a form of art that combines multiple media elements to create a <b class="k">unified artistic experience</b>. Instead of relying on a <b>single medium</b> like painting or sculpture, multimedia art integrates various forms of communication and technology.</p>
+
+<h5>The media elements</h5>
+<table class="tbl"><thead><tr><th>Element</th><th>What it does</th><th>Examples</th></tr></thead><tbody>
+<tr><td><b class="k">Text</b></td><td>Provides information and context</td><td>Captions, titles, narratives</td></tr>
+<tr><td><b class="k">Graphics and Images</b></td><td>Visual elements that communicate ideas</td><td>Digital illustrations, photographs, infographics</td></tr>
+<tr><td><b class="k">Audio</b></td><td>Sound enhances engagement</td><td>Music, narration, sound effects</td></tr>
+<tr><td><b class="k">Video</b></td><td>Adds movement and storytelling</td><td>Short films, video installation</td></tr>
+<tr><td><b class="k">Animation</b></td><td>Creates motion from static images</td><td>2D animation, 3D animation, motion graphics</td></tr>
+<tr><td><b class="k">Interactive content</b></td><td>Allows audience participation</td><td>Games, simulations, interactive exhibits</td></tr>
+</tbody></table>
+<div class="tip"><b>Memory trick:</b> <b>T-G-A-V-A-I</b> = "<b>T</b>he <b>G</b>reat <b>A</b>rtist <b>V</b>isits <b>A</b>n <b>I</b>sland": Text, Graphics, Audio, Video, Animation, Interactive.</div>
+<div class="trap"><b>Exam trap:</b> Text gives <b>information and context</b>; Audio gives <b>engagement</b>; Video adds <b>movement and storytelling</b>; Animation makes motion from <b>static images</b>; only Interactive content lets the <b>audience participate</b>.</div>
+`},
+
+mmtypes: {
+  must: [
+    "5 types (slide 2): Interactive Installations, Video Art, Digital Storytelling, Virtual Reality (VR) Art, Augmented Reality (AR) Art.",
+    "Interactive Installations react to viewers' movements or actions (example: motion-sensor art displays).",
+    "Video Art uses video as the primary artistic medium (example: projected visual storytelling).",
+    "Digital Storytelling combines images, text, audio, and video to tell stories (example: interactive web documentaries).",
+    "VR Art = immersive experiences created in virtual environments (example: 3D art galleries viewed through VR headsets).",
+    "AR Art = digital elements overlaid onto the real world (example: Pokemon GO-inspired artistic exhibits).",
+    "Slides 3 and 4 list the fields: Animation, Interactive Installations, Digital Cinematography and Film, Branding and Communication Design, Graphic Design, Web and User Interface Design, Game Design, Photography and Digital Imaging."
+  ],
+  html: `
+<h4>Types of Multimedia Art</h4>
+<table class="tbl"><thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>1. <b class="k">Interactive Installations</b></td><td>Artworks that react to viewers' movements or actions</td><td>Motion-sensor art displays</td></tr>
+<tr><td>2. <b class="k">Video Art</b></td><td>Uses video as the primary artistic medium</td><td>Projected visual storytelling</td></tr>
+<tr><td>3. <b class="k">Digital Storytelling</b></td><td>Combines images, text, audio, and video to tell stories</td><td>Interactive web documentaries</td></tr>
+<tr><td>4. <b class="k">Virtual Reality (VR) Art</b></td><td>Immersive experiences created in virtual environments</td><td>3D art galleries viewed through VR headsets</td></tr>
+<tr><td>5. <b class="k">Augmented Reality (AR) Art</b></td><td>Digital elements are overlaid onto the real world</td><td>Pokemon GO-inspired artistic exhibits</td></tr>
+</tbody></table>
+
+<h4>Types and Examples of Multimedia Art (fields)</h4>
+<p>Multimedia art comes in many forms, which is one reason why the field attracts students with different interests and creative strengths.</p>
+<ul>
+<li><b class="k">Animation</b>: movement from illustrations, 2D graphics, or 3D models. Seen in animated films, advertisements, explainer videos, and game cinematics.</li>
+<li><b class="k">Interactive Installations</b>: artworks that respond to your movement or touch. Example: <b>TeamLab's Borderless</b>, where the environment shifts based on how the audience moves through the space.</li>
+<li><b class="k">Digital Cinematography and Film</b>: combines cinematography, editing, sound, and visual effects to tell a story.</li>
+<li><b class="k">Branding and Communication Design</b>: uses multimedia techniques to craft compelling messages for brands.</li>
+<li><b class="k">Graphic Design</b>: a type of multimedia art that focuses on creating visual communication materials that deliver messages clearly and creatively.</li>
+<li><b class="k">Web and User Interface Design</b>: web and UI designers create visually appealing and user-friendly digital experiences.</li>
+<li><b class="k">Game Design</b>: combines storytelling, animation, programming, and interactive experiences.</li>
+<li><b class="k">Photography and Digital Imaging</b>: uses photography and editing tools to create compelling visuals for media and advertising.</li>
+</ul>
+<div class="tip"><b>Memory trick (VR vs AR):</b> <b>V</b>R = you are <b>in</b> a <b>V</b>irtual world (headset). <b>A</b>R = digital stuff <b>A</b>dded on top of the real world (Pokemon GO).</div>
+<div class="trap"><b>Exam trap:</b> The example for Interactive Installations on slide 2 is <b>motion-sensor art displays</b>; on slide 3 the named example is <b>TeamLab's Borderless</b>. Digital Storytelling = <b>images, text, audio, and video</b> (4 elements).</div>
+`},
+
+mmanim: {
+  must: [
+    "Animation: creating movement from illustrations, 2D graphics, or 3D models; used in animated films, advertisements, explainer videos, and game cinematics.",
+    "Slide 5 activity: how to make a character rig in Toon Boom Harmony.",
+    "Interactive Installation = an artwork, exhibit, or spatial experience that responds directly to a visitor's presence, movement, touch, or voice.",
+    "It creates a dynamic feedback loop between the audience and the art.",
+    "Examples shown: Interactive Rain Room (walk through without getting wet), Chris Milk - The Treachery of Sanctuary, and a video clip (Agoda Zen Ryokan)."
+  ],
+  html: `
+<h4>1. Animation</h4>
+<p><b class="k">Animation</b> involves creating <b class="k">movement</b> from <b>illustrations, 2D graphics, or 3D models</b>. You see this in animated films, advertisements, explainer videos, and game cinematics.</p>
+<ul>
+<li>Slide 5 shows a video: <b>"How I make a character rig in Toon Boom Harmony."</b> A <b>character rig</b> is the set-up that lets a drawn or modeled character be moved. <b>Toon Boom Harmony</b> is the 2D animation software shown.</li>
+<li>Slide 6 is a video of animation (no text).</li>
+</ul>
+
+<h4>2. Interactive Installations</h4>
+<p class="def"><b class="k">Interactive installation</b>: an artwork, exhibit, or spatial experience that <b class="k">responds directly to a visitor's presence, movement, touch, or voice</b>, creating a <b class="k">dynamic feedback loop</b> between the audience and the art.</p>
+<p>Examples shown on slide 7 (videos):</p>
+<ul>
+<li><b class="k">Interactive Rain Room</b>: "Walk through without getting wet!"</li>
+<li><b>Agoda Zen Ryokan</b> clip (16x9, 10 seconds).</li>
+<li><b class="k">Chris Milk - The Treachery of Sanctuary</b>.</li>
+<li>Also named on slide 3: <b>TeamLab's Borderless</b>.</li>
+</ul>
+<div class="tip"><b>Memory trick:</b> Installation = <b>feedback loop</b>. The visitor does something, the art answers, the visitor reacts again. Rain Room = the rain <b>stops</b> where you walk, so you stay dry.</div>
+<div class="trap"><b>Exam trap:</b> What triggers an interactive installation: <b>presence, movement, touch, or voice</b> (not just movement).</div>
+`},
+
+mmfilm: {
+  must: [
+    "Digital cinematography = capturing motion pictures using an electronic image sensor rather than photochemical film stock.",
+    "Digital Cinematography and Film combines cinematography, editing, sound, and visual effects to tell a story.",
+    "Communication design gives a brand its visible voice, combining strategy, typography, color palettes, and imagery.",
+    "Its goal: to shape how audiences recognize and emotionally connect with a business."
+  ],
+  html: `
+<h4>3. Digital Cinematography and Film</h4>
+<p class="def"><b class="k">Digital cinematography</b> is the process of capturing <b class="k">motion pictures</b> using an <b class="k">electronic image sensor</b> rather than <b class="k">photochemical film stock</b>.</p>
+<p>The field combines <b>cinematography, editing, sound, and visual effects</b> to tell a story.</p>
+
+<h4>4. Branding and Communication Design</h4>
+<p><b class="k">Communication design</b> gives a brand its <b class="k">visible voice</b>, combining <b>strategy, typography, color palettes, and imagery</b> to shape how audiences recognize and <b>emotionally connect</b> with a business.</p>
+<p>Branding and Communication Design uses multimedia techniques to craft compelling messages for brands.</p>
+<div class="tip"><b>Memory trick:</b> Digital film = <b>sensor</b> (not film stock). Communication design = brand's <b>voice</b>: <b>S-T-C-I</b> = Strategy, Typography, Color palettes, Imagery.</div>
+<div class="trap"><b>Exam trap:</b> The old way used <b>photochemical film stock</b>; digital uses an <b>electronic image sensor</b>.</div>
+`},
+
+mmgraphic: {
+  must: [
+    "Graphic design = the art and practice of planning and creating visual content to communicate ideas, messages, and information through typography, imagery, color, and layout.",
+    "Visual elements: line, color, shape, form, texture, space, negative space, typography, and photography.",
+    "Design principles: balance, contrast, hierarchy, alignment, repetition, proximity, scale, and proportion.",
+    "Tools: Adobe Illustrator, Figma, Adobe InDesign (vector and layout); Adobe Photoshop (image editing).",
+    "7 main types: Visual Identity, Marketing & Advertising, Publication, Packaging, User Interface (UI), Motion Graphics, Illustration & Art."
+  ],
+  html: `
+<h4>5. Graphic Design</h4>
+<p class="def"><b class="k">Graphic design</b> is the art and practice of planning and creating <b class="k">visual content</b> to communicate ideas, messages, and information through <b>typography, imagery, color, and layout</b>. It combines <b>creative expression</b> with <b>strategic problem-solving</b>.</p>
+
+<h5>Core Elements &amp; Principles</h5>
+<ul>
+<li><b class="k">Visual Elements</b>: line, color, shape, form, texture, space, negative space, typography, and photography.</li>
+<li><b class="k">Design Principles</b>: balance, contrast, hierarchy, alignment, repetition, proximity, scale, and proportion.</li>
+</ul>
+<h5>Common Tools</h5>
+<ul>
+<li><b class="k">Vector &amp; Layout Software</b>: Adobe Illustrator, Figma, and Adobe InDesign.</li>
+<li><b class="k">Image Editing Software</b>: Adobe Photoshop.</li>
+</ul>
+<h5>Main Types of Graphic Design</h5>
+<table class="tbl"><thead><tr><th>Type</th><th>What it is</th></tr></thead><tbody>
+<tr><td><b class="k">Visual Identity Design</b></td><td>Logos, color palettes, and brand guidelines that represent a company's personality</td></tr>
+<tr><td><b class="k">Marketing &amp; Advertising Design</b></td><td>Social media graphics, flyers, ads, and email templates used to promote products or services</td></tr>
+<tr><td><b class="k">Publication Design</b></td><td>Long-form layouts for books, magazines, and newspapers (print and digital)</td></tr>
+<tr><td><b class="k">Packaging Design</b></td><td>Functional and visual product boxes, labels, and containers</td></tr>
+<tr><td><b class="k">User Interface (UI) Design</b></td><td>On-screen menus, micro-interactions, and visual layouts for websites and mobile apps (focus on aesthetics, separate from UX usability)</td></tr>
+<tr><td><b class="k">Motion Graphics</b></td><td>Animated graphics, kinetic typography, and video effects for film, TV, and the web</td></tr>
+<tr><td><b class="k">Illustration &amp; Art</b></td><td>Custom artwork created for commercial use</td></tr>
+</tbody></table>
+<div class="tip"><b>Memory trick:</b> Elements = the <b>ingredients</b> (line, color, shape...). Principles = the <b>recipe rules</b> (balance, contrast, hierarchy...). Photoshop = <b>images</b>; Illustrator, Figma, InDesign = <b>vector and layout</b>.</div>
+<div class="trap"><b>Exam trap:</b> UI design in graphic design focuses on <b>aesthetics</b>, separate from UX <b>usability</b>. Kinetic typography belongs to <b>Motion Graphics</b>.</div>
+`},
+
+mmweb: {
+  must: [
+    "Web design = building and structuring a website: layout, content, navigation, and technical performance.",
+    "UI design = designing the visual and interactive elements (buttons, typography, color schemes) that people touch, click, or look at on a screen.",
+    "4 core principles: Visual hierarchy, Consistency, Accessibility, Low cognitive load.",
+    "UI components: Input controls, Navigational components, Informational elements.",
+    "Tools: Figma (collaborative design and prototyping), Sketch (Mac-based vector UI), Adobe XD or Miro (wireframing, user flows, layout mapping)."
+  ],
+  html: `
+<h4>6. Web and User Interface Design</h4>
+<p><b class="k">Web design</b> is the complete process of building and structuring a website, including its <b>layout, content, navigation, and technical performance</b>.</p>
+<p><b class="k">User Interface (UI) design</b> is the specialized craft of designing the <b>visual and interactive elements</b> (like buttons, typography, and color schemes) that people <b>touch, click, or look at</b> on a screen.</p>
+
+<h5>Core Principles</h5>
+<ul>
+<li><b class="k">Visual hierarchy</b>: using size, color, and spacing to guide the eye to the most important action first.</li>
+<li><b class="k">Consistency</b>: keeping buttons, fonts, and layouts predictable across every page.</li>
+<li><b class="k">Accessibility</b>: designing so people with visual, motor, or cognitive disabilities can use the site easily.</li>
+<li><b class="k">Low cognitive load</b>: keeping screens clean and simple so users do not get overwhelmed.</li>
+</ul>
+<h5>Key Components of UI Design</h5>
+<ul>
+<li><b class="k">Input controls</b>: buttons, text fields, checkboxes, and drop-down menus.</li>
+<li><b class="k">Navigational components</b>: search bars, pagination, breadcrumbs, and sidebars.</li>
+<li><b class="k">Informational elements</b>: tooltips, progress bars, notification badges, and modals.</li>
+</ul>
+<h5>Common Design Tools</h5>
+<ul>
+<li><b class="k">Figma</b> for collaborative interface design and prototyping.</li>
+<li><b class="k">Sketch</b> for Mac-based vector UI work.</li>
+<li><b class="k">Adobe XD</b> or <b class="k">Miro</b> for wireframing, user flows, and layout mapping.</li>
+</ul>
+<p>Slide 13 also shows a video: "Best Website Designs in 2026 | Discover Website Design Trends."</p>
+<div class="tip"><b>Memory trick:</b> <b>V-C-A-L</b> = "<b>V</b>ery <b>C</b>lean <b>A</b>nd <b>L</b>ight": Visual hierarchy, Consistency, Accessibility, Low cognitive load. Input = you <b>do</b>; Navigation = you <b>go</b>; Informational = you are <b>told</b>.</div>
+<div class="trap"><b>Exam trap:</b> Breadcrumbs and pagination are <b>navigational</b>, not input. Tooltips, progress bars, badges, and modals are <b>informational</b>. Sketch is for <b>Mac</b>.</div>
+`},
+
+mmgame: {
+  must: [
+    "Game design = the blueprinting and creative process of shaping the rules, systems, mechanics, and player experience of a game.",
+    "5 specializations: Level, Systems, Narrative, UI/UX, and Technical Designers.",
+    "Game design process (5 steps): Concept & Vision, Design Documentation (GDD), Prototyping, Playtesting & Iteration, Production & Polish.",
+    "GDD = Game Design Document, the blueprint of the game.",
+    "Prototyping = quick, low-fidelity tests (paper, cards, or graybox levels) to check if the core loop is fun."
+  ],
+  html: `
+<h4>7. Game Design</h4>
+<p class="def"><b class="k">Game design</b> is the <b>blueprinting and creative process</b> of shaping the <b class="k">rules, systems, mechanics, and player experience</b> of a game.</p>
+
+<h5>Common Design Specializations</h5>
+<p>(The slide says: according to discussions among developers on Reddit, game design is split into distinct focus areas.)</p>
+<ol type="a">
+<li><b class="k">Level Designers</b>: build space layouts, pacing, encounters, and flow.</li>
+<li><b class="k">Systems Designers</b>: design and balance core rules, economies, stats, and interlocking systems.</li>
+<li><b class="k">Narrative Designers</b>: integrate storytelling directly into gameplay and player choices.</li>
+<li><b class="k">UI/UX Designers</b>: craft the menus, HUDs, and overall user interaction clarity.</li>
+<li><b class="k">Technical Designers</b>: bridge design intent with scripting and game engine implementation.</li>
+</ol>
+
+<h5>The Game Design Process</h5>
+<ol type="a">
+<li><b class="k">Concept &amp; Vision</b>: brainstorming the hook, genre, and core pillar of the experience.</li>
+<li><b class="k">Design Documentation</b>: outlining the blueprint in a <b>Game Design Document (GDD)</b>.</li>
+<li><b class="k">Prototyping</b>: building quick, low-fidelity tests (using paper, cards, or graybox levels) to check if the <b>core loop</b> is fun.</li>
+<li><b class="k">Playtesting &amp; Iteration</b>: watching real players interact with the game, gathering feedback, and tweaking values.</li>
+<li><b class="k">Production &amp; Polish</b>: collaborating with artists, programmers, and sound designers to bring the full experience to life.</li>
+</ol>
+<p>Slide 15 also shows a video: "Everything You Need To Start Making Games (As A Beginner)."</p>
+<div class="tip"><b>Memory trick (process):</b> <b>C-D-P-P-P</b> = "<b>C</b>ool <b>D</b>evs <b>P</b>lan, <b>P</b>lay, <b>P</b>olish": Concept, Documentation, Prototyping, Playtesting, Production. Designers: <b>L-S-N-U-T</b> (Level, Systems, Narrative, UI/UX, Technical).</div>
+<div class="trap"><b>Exam trap:</b> Level = <b>space and pacing</b>; Systems = <b>rules and economies</b>; Narrative = <b>story in gameplay</b>; UI/UX = <b>menus and HUDs</b>; Technical = <b>scripting and engine</b>. Prototypes are <b>low-fidelity</b>.</div>
+`},
+
+mmapps: {
+  must: [
+    "Photography and Digital Imaging: uses photography and editing tools to create compelling visuals for media and advertising (slide 16 video: Fruit Juice Photo Manipulation Effect Photoshop Tutorial).",
+    "4 applications: Entertainment, Education, Advertising, Museums and Galleries.",
+    "5 advantages: Highly engaging, Immersive experiences, Encourages creativity, Reaches wider audiences, Supports multiple learning styles.",
+    "4 challenges: Requires technical skills, Equipment may be expensive, Software compatibility issues, Maintenance and updates needed.",
+    "Activity (slide 18): get the kind of art being used in the animation shown (a Japan big-screen cat)."
+  ],
+  html: `
+<h4>8. Photography and Digital Imaging</h4>
+<p>This field uses <b class="k">photography and editing tools</b> to create compelling visuals for <b>media and advertising</b>. Slide 16 shows a video: "Fruit Juice Photo Manipulation Effect Photoshop Tutorial" (photo manipulation in Photoshop).</p>
+
+<h4>Applications of Multimedia Art</h4>
+<ol>
+<li><b class="k">Entertainment</b>: movies, video games, music videos.</li>
+<li><b class="k">Education</b>: interactive learning materials, educational simulations.</li>
+<li><b class="k">Advertising</b>: digital campaigns, product presentations.</li>
+<li><b class="k">Museums and Galleries</b>: interactive exhibitions, virtual tours.</li>
+</ol>
+
+<h4>Advantages of Multimedia Art</h4>
+<ol>
+<li><b class="k">Highly engaging</b></li>
+<li><b class="k">Immersive experiences</b></li>
+<li><b class="k">Encourages creativity</b></li>
+<li><b class="k">Reaches wider audiences</b></li>
+<li><b class="k">Supports multiple learning styles</b></li>
+</ol>
+
+<h4>Challenges of Multimedia Art</h4>
+<ol>
+<li><b class="k">Requires technical skills</b></li>
+<li><b class="k">Equipment may be expensive</b></li>
+<li><b class="k">Software compatibility issues</b></li>
+<li><b class="k">Maintenance and updates needed</b></li>
+</ol>
+
+<h5>Activity</h5>
+<p>Get the <b>kind of art</b> being used in the animation shown (the clip is a <b>Japan big-screen cat</b>, a Google search result on the slide). Think: it is a 3D-looking animation on a big screen, so it combines <b>animation</b> with large-scale <b>video display</b>.</p>
+<div class="tip"><b>Memory trick:</b> Applications <b>E-E-A-M</b> = Entertainment, Education, Advertising, Museums. Advantages = 5 (engaging, immersive, creativity, wider audiences, learning styles). Challenges = 4 (skills, expensive equipment, compatibility, maintenance).</div>
+<div class="trap"><b>Exam trap:</b> "Reaches wider audiences" and "Supports multiple learning styles" are <b>advantages</b>; "Software compatibility issues" and "Maintenance and updates needed" are <b>challenges</b>. Virtual tours belong to <b>Museums and Galleries</b>; simulations to <b>Education</b>.</div>
+`}
+
+});
+
+/* Glossary / flashcard terms for Lesson 5 (appended) */
+window.FACTS.push(
+  // mmintro
+  ["mmintro","Multimedia art","Combines visual art with non-visual sensory and digital elements (sound, motion, light, interactive code) to create an immersive, time-based experience; a form of art that combines multiple media elements into a unified artistic experience.",["multimedia art","multimedia"]],
+  ["mmintro","Text (media element)","Provides information and context. Examples: captions, titles, narratives.",["text"]],
+  ["mmintro","Graphics and Images","Visual elements that communicate ideas. Examples: digital illustrations, photographs, infographics.",["graphics and images","graphics","images"]],
+  ["mmintro","Audio","Sound enhances engagement. Examples: music, narration, sound effects.",["audio"]],
+  ["mmintro","Video","Adds movement and storytelling. Examples: short films, video installation.",["video"]],
+  ["mmintro","Animation (media element)","Creates motion from static images. Examples: 2D animation, 3D animation, motion graphics.",["animation"]],
+  ["mmintro","Interactive content","Allows audience participation. Examples: games, simulations, interactive exhibits.",["interactive"]],
+  // mmtypes
+  ["mmtypes","Interactive Installations","Artworks that react to viewers' movements or actions (example: motion-sensor art displays).",["interactive installation"]],
+  ["mmtypes","Video Art","Uses video as the primary artistic medium (example: projected visual storytelling).",["video art"]],
+  ["mmtypes","Digital Storytelling","Combines images, text, audio, and video to tell stories (example: interactive web documentaries).",["digital storytelling"]],
+  ["mmtypes","Virtual Reality (VR) Art","Immersive experiences created in virtual environments (example: 3D art galleries viewed through VR headsets).",["vr art","virtual reality art","virtual reality","vr"]],
+  ["mmtypes","Augmented Reality (AR) Art","Digital elements are overlaid onto the real world (example: Pokemon GO-inspired artistic exhibits).",["ar art","augmented reality art","augmented reality","ar"]],
+  // mmanim
+  ["mmanim","Animation (field)","Creating movement from illustrations, 2D graphics, or 3D models; used in animated films, advertisements, explainer videos, and game cinematics.",[]],
+  ["mmanim","Interactive installation","An artwork, exhibit, or spatial experience that responds directly to a visitor's presence, movement, touch, or voice, creating a dynamic feedback loop between audience and art.",["interactive installations"]],
+  ["mmanim","TeamLab Borderless","Example of an interactive installation where the environment shifts based on how the audience moves through the space.",["teamlab's borderless","teamlab","borderless"]],
+  ["mmanim","Interactive Rain Room","Interactive installation example: walk through without getting wet.",["rain room"]],
+  ["mmanim","The Treachery of Sanctuary","Interactive installation by Chris Milk shown in the slides.",["chris milk"]],
+  ["mmanim","Toon Boom Harmony","2D animation software shown in the slides for making a character rig.",["toon boom"]],
+  // mmfilm
+  ["mmfilm","Digital cinematography","Capturing motion pictures using an electronic image sensor rather than photochemical film stock.",["digital cinematography and film"]],
+  ["mmfilm","Photochemical film stock","The traditional film that digital cinematography replaces with an electronic image sensor.",["film stock"]],
+  ["mmfilm","Communication design","Gives a brand its visible voice, combining strategy, typography, color palettes, and imagery to shape how audiences recognize and emotionally connect with a business.",["branding and communication design","branding"]],
+  // mmgraphic
+  ["mmgraphic","Graphic design","The art and practice of planning and creating visual content to communicate ideas, messages, and information through typography, imagery, color, and layout.",[]],
+  ["mmgraphic","Visual elements (graphic design)","Line, color, shape, form, texture, space, negative space, typography, and photography.",["visual elements"]],
+  ["mmgraphic","Design principles","Balance, contrast, hierarchy, alignment, repetition, proximity, scale, and proportion.",["design principle"]],
+  ["mmgraphic","Vector & layout software","Adobe Illustrator, Figma, and Adobe InDesign.",["adobe illustrator","adobe indesign","indesign","illustrator"]],
+  ["mmgraphic","Image editing software","Adobe Photoshop.",["adobe photoshop","photoshop"]],
+  ["mmgraphic","Visual Identity Design","Logos, color palettes, and brand guidelines that represent a company's personality.",["visual identity"]],
+  ["mmgraphic","Marketing & Advertising Design","Social media graphics, flyers, ads, and email templates used to promote products or services.",["marketing and advertising design"]],
+  ["mmgraphic","Publication Design","Long-form layouts for books, magazines, and newspapers (print and digital).",[]],
+  ["mmgraphic","Packaging Design","Functional and visual product boxes, labels, and containers.",[]],
+  ["mmgraphic","User Interface (UI) Design (graphic design)","On-screen menus, micro-interactions, and visual layouts for websites and mobile apps (aesthetics, separate from UX usability).",[]],
+  ["mmgraphic","Motion Graphics","Animated graphics, kinetic typography, and video effects for film, TV, and the web.",["motion graphic"]],
+  ["mmgraphic","Illustration & Art","Custom artwork created for commercial use.",["illustration and art"]],
+  // mmweb
+  ["mmweb","Web design","The complete process of building and structuring a website, including its layout, content, navigation, and technical performance.",[]],
+  ["mmweb","User Interface (UI) design","The specialized craft of designing the visual and interactive elements (buttons, typography, color schemes) that people touch, click, or look at on a screen.",["ui design","user interface design"]],
+  ["mmweb","Visual hierarchy","Using size, color, and spacing to guide the eye to the most important action first.",[]],
+  ["mmweb","Consistency","Keeping buttons, fonts, and layouts predictable across every page.",[]],
+  ["mmweb","Accessibility","Designing so people with visual, motor, or cognitive disabilities can use the site easily.",[]],
+  ["mmweb","Low cognitive load","Keeping screens clean and simple so users do not get overwhelmed.",[]],
+  ["mmweb","Input controls","Buttons, text fields, checkboxes, and drop-down menus.",["input control"]],
+  ["mmweb","Navigational components","Search bars, pagination, breadcrumbs, and sidebars.",["navigational component","navigation components"]],
+  ["mmweb","Informational elements","Tooltips, progress bars, notification badges, and modals.",["informational element"]],
+  ["mmweb","Figma","Tool for collaborative interface design and prototyping.",[]],
+  ["mmweb","Sketch","Tool for Mac-based vector UI work.",[]],
+  ["mmweb","Adobe XD / Miro","Tools for wireframing, user flows, and layout mapping.",["adobe xd","miro","xd"]],
+  // mmgame
+  ["mmgame","Game design","The blueprinting and creative process of shaping the rules, systems, mechanics, and player experience of a game.",[]],
+  ["mmgame","Level Designers","Build space layouts, pacing, encounters, and flow.",["level designer"]],
+  ["mmgame","Systems Designers","Design and balance core rules, economies, stats, and interlocking systems.",["systems designer","system designers"]],
+  ["mmgame","Narrative Designers","Integrate storytelling directly into gameplay and player choices.",["narrative designer"]],
+  ["mmgame","UI/UX Designers","Craft the menus, HUDs, and overall user interaction clarity.",["ui/ux designer","ui ux designers"]],
+  ["mmgame","Technical Designers","Bridge design intent with scripting and game engine implementation.",["technical designer"]],
+  ["mmgame","Concept & Vision","First step of the game design process: brainstorming the hook, genre, and core pillar of the experience.",["concept and vision"]],
+  ["mmgame","Game Design Document (GDD)","The blueprint of the game, written in the Design Documentation step.",["gdd","design documentation"]],
+  ["mmgame","Prototyping","Building quick, low-fidelity tests (paper, cards, or graybox levels) to check if the core loop is fun.",["prototype"]],
+  ["mmgame","Playtesting & Iteration","Watching real players interact with the game, gathering feedback, and tweaking values.",["playtesting and iteration","playtesting"]],
+  ["mmgame","Production & Polish","Collaborating with artists, programmers, and sound designers to bring the full experience to life.",["production and polish"]],
+  // mmapps
+  ["mmapps","Photography and Digital Imaging","Uses photography and editing tools to create compelling visuals for media and advertising.",[]],
+  ["mmapps","Applications of multimedia art","Entertainment, Education, Advertising, Museums and Galleries.",["applications"]],
+  ["mmapps","Advantages of multimedia art","Highly engaging; immersive experiences; encourages creativity; reaches wider audiences; supports multiple learning styles.",["advantages"]],
+  ["mmapps","Challenges of multimedia art","Requires technical skills; equipment may be expensive; software compatibility issues; maintenance and updates needed.",["challenges"]]
+);
