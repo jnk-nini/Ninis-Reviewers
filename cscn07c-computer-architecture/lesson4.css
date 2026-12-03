@@ -1,0 +1,75 @@
+/* Lesson 4 additions: page replacement tables, Gantt charts, process tables, trainers.
+   Loaded after style.css and lesson3.css. Class names avoid the letters "t-" so the topic-colour rule never catches them. */
+.t-pagerep{--tc:#7a5bd1;--tb:#e9e2fa}
+.t-nonpre{--tc:#1f8f78;--tb:#d4f1ea}
+.t-preempt{--tc:#d2713a;--tb:#fde6d6}
+
+/* ---- scrolling wrapper ---- */
+.l4wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.3rem 0}
+
+/* ---- page replacement table (the notebook table) ---- */
+table.l4pt{border-collapse:collapse;font-family:var(--mono);font-size:.92rem;width:auto;margin:.2rem 0}
+table.l4pt th,table.l4pt td{border:1px solid var(--line);min-width:32px;height:34px;padding:0 5px;text-align:center;vertical-align:middle;background:var(--card);position:relative}
+table.l4pt th.rl{background:var(--bg2);color:var(--ink2);font-size:.74rem;min-width:36px;position:sticky;left:0;z-index:2}
+table.l4pt thead th{background:var(--bg2);font-weight:800}
+table.l4pt th.cur,table.l4pt td.cur{box-shadow:inset 0 0 0 2px var(--pri)}
+table.l4pt span.hring{display:inline-grid;place-items:center;min-width:26px;height:26px;border:2px solid var(--ok);border-radius:50%;color:var(--ok)}
+table.l4pt td.chg{background:var(--pri-soft);color:var(--pri2);font-weight:800}
+table.l4pt td.blank{background:transparent}
+table.l4pt td sup{position:absolute;top:1px;right:3px;font-size:.6rem;color:var(--ink3);font-weight:700}
+table.l4pt tr.hf td{font-weight:800;height:28px;font-size:.82rem}
+table.l4pt td.hit{color:var(--ok)}
+table.l4pt td.flt{color:var(--bad)}
+.l4sum{margin:.4rem 0 .8rem;color:var(--ink2)}
+
+/* ---- Gantt chart ---- */
+.l4g{display:flex;align-items:stretch;padding:8px 20px 32px 16px;min-width:max-content}
+.l4g0{padding:.7rem 1rem}
+.l4s{position:relative;flex:none;height:46px;border:1.5px solid hsl(var(--h) 55% 48%);background:hsl(var(--h) 70% 55% / .22);display:grid;place-items:center;font-size:.82rem;margin-right:-1.5px}
+.l4s b{font-family:var(--mono)}
+.l4s i{position:absolute;bottom:-1.5rem;font-style:normal;font-size:.74rem;color:var(--ink2);font-family:var(--mono);font-weight:700}
+.l4s i.a{left:0;transform:translateX(-50%)}
+.l4s i.z{right:0;transform:translateX(50%)}
+.l4s.cur{outline:2.5px solid var(--pri);outline-offset:1px;z-index:1}
+.l4s.idle{background:repeating-linear-gradient(45deg,transparent 0 5px,var(--line) 5px 6px);border-color:var(--ink3)}
+
+/* ---- process table ---- */
+table.l4tb{border-collapse:collapse;font-size:.9rem;width:auto;min-width:60%;margin:.2rem 0}
+table.l4tb th,table.l4tb td{border:1px solid var(--line);padding:.35rem .7rem;text-align:center;background:var(--card)}
+table.l4tb th{background:var(--bg2);font-weight:700}
+table.l4tb tr.done td{opacity:.45}
+table.l4tb tr.avg td{background:var(--bg2);font-weight:700}
+.body table.l4pt,.body table.l4tb{width:auto}
+
+/* ---- reasoning lists ---- */
+ol.l4steps{margin:.3rem 0 .6rem;padding-left:1.3rem;font-size:.92rem}
+ol.l4steps li{margin:.35rem 0}
+details.l4why{margin:.4rem 0 .8rem}
+details.l4why summary{cursor:pointer;font-weight:700;color:var(--pri2);padding:.3rem 0}
+
+/* ---- lab and trainer widgets ---- */
+.l4q{background:var(--bg2);border-radius:14px;padding:.8rem .9rem;margin:.8rem 0}
+.l4q .ask{font-weight:700;margin-bottom:.5rem}
+.l4btns{display:flex;gap:.5rem;flex-wrap:wrap}
+.l4btns .btn{flex:1 1 64px}
+.l4frames{display:flex;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 .7rem}
+.l4frames span{position:relative;width:50px;height:50px;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;font:800 1.15rem var(--mono);background:var(--card)}
+.l4frames span.emp{color:var(--ink3);font-weight:500}
+.l4frames sup{position:absolute;top:2px;right:5px;font-size:.62rem;color:var(--ink3);font-weight:700}
+.l4msg{border-radius:12px;padding:.65rem .85rem;font-size:.94rem;margin:.6rem 0;background:var(--pri-soft)}
+.l4msg.ok{background:var(--ok-soft)}
+.l4msg.no{background:var(--bad-soft)}
+.l4msg.hint{background:var(--warn-soft)}
+.l4score{font-size:1.6rem;font-weight:800;margin:.1rem 0}
+.l4plist{display:grid;gap:.35rem}
+.l4prow{display:grid;grid-template-columns:2.4rem repeat(3,minmax(0,1fr)) 2.2rem;gap:.35rem;align-items:center}
+.l4prow.nopr{grid-template-columns:2.4rem repeat(2,minmax(0,1fr)) 2.2rem}
+.l4prow input{width:100%;min-width:0;text-align:center;padding:.45rem .3rem}
+.l4prow b{font-family:var(--mono)}
+.l4prow small{color:var(--ink3);font-weight:700;text-align:center;font-size:.7rem}
+.l4prow button.x{border:0;background:transparent;color:var(--bad);font-size:1.2rem;cursor:pointer;min-height:38px}
+.pbtn{font-family:var(--mono);font-weight:800}
+.l4row2{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.l4row2 input[type=number]{width:96px}
+.l4row2 input[type=text]{flex:1 1 220px}
+@media (max-width:420px){table.l4pt th,table.l4pt td{min-width:28px;padding:0 3px}.l4frames span{width:44px;height:44px}}

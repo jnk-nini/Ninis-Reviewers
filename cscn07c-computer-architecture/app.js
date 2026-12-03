@@ -13,6 +13,10 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.
 const OLD8 = ["ipo","cpu","cycle","arduino","twos","bitwise","shift","flags"], isOld8 = a => Array.isArray(a) && a.length === OLD8.length && OLD8.every(x => a.includes(x));
 if (S.setup && isOld8(S.setup.topics)) S.setup.topics = TOP.map(t => t.id);
 if (S.cardSet && isOld8(S.cardSet.topics)) S.cardSet.topics = ["all"];
+// Lesson 4 added three more topics: same rule for a saved selection that was "every topic" before Lesson 4
+const OLD12 = [...OLD8, "ohm","resistor","digital","gates"], isOld12 = a => Array.isArray(a) && a.length === OLD12.length && OLD12.every(x => a.includes(x));
+if (S.setup && isOld12(S.setup.topics)) S.setup.topics = TOP.map(t => t.id);
+if (S.cardSet && isOld12(S.cardSet.topics)) S.cardSet.topics = ["all"];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(_){} };
 
 /* ---------- theme ---------- */
@@ -62,6 +66,8 @@ function record(item, ok, pts){
   if (!item.gen){ const r = S.q[item.id] || {c:0, w:0, l:0}; ok ? r.c++ : r.w++; r.l = ok ? 1 : 0; S.q[item.id] = r; }
   const t = S.t[item.k] || [0, 0]; t[0] += pts; t[1]++; S.t[item.k] = t; save();
 }
+// Lesson 4 trainers report how well a practice round went (a fraction from 0 to 1 counts as one attempt)
+window.APP_PRACTICE = (k, pts, n) => { if (!TMAP[k] || !n) return; const t = S.t[k] || [0, 0]; t[0] += pts / n; t[1]++; S.t[k] = t; save(); };
 const mastery = k => { const its = staticItems(k); return its.length ? Math.round(its.filter(i => S.q[i.id] && S.q[i.id].l).length / its.length * 100) : 0; };
 const accuracy = k => { const t = S.t[k]; return t && t[1] ? Math.round(t[0] / t[1] * 100) : null; };
 const overall = () => Math.round(TOP.reduce((s, t) => s + mastery(t.id), 0) / TOP.length);
@@ -106,12 +112,12 @@ function home(v){
   v.innerHTML = `
   <section class="hero"><div class="kicker">CSCN07C · Computer Architecture &amp; Organization</div>
    <h1>Logic Gates, Arduino Architecture &amp; the ALU</h1>
-   <p>Everything from the lessons — Ohm's law, resistors, digital logic and logic gates, plus IPO+S, CPU parts, the instruction cycle, Arduino code, two's complement, bitwise logic, bit shifting and status flags — explained step by step, with labs to practice the solving.</p>
+   <p>Everything from the lessons — Ohm's law, resistors, digital logic and logic gates, plus IPO+S, CPU parts, the instruction cycle, Arduino code, two's complement, bitwise logic, bit shifting and status flags, and now page replacement and CPU scheduling Gantt charts — explained step by step, with labs to practice the solving.</p>
    <div class="row"><a class="btn pri" href="#/notes">📒 Start studying</a><a class="btn" href="#/test?mode=drill">🎯 Quick drill</a></div></section>
   <div class="sec-title"><h2>Start here</h2><span>Learn → practice → test yourself. Every question has a clue.</span></div>
   <div class="grid">
    ${tile("#/notes","📒","Study notes","Clear explanations, worked solutions, scenarios & traps. Quick-review mode too.","ipo")}
-   ${tile("#/lab","🧪","Practice lab","Ohm's law, resistor colors, logic gates, two's complement, shifts, flags, fetch cycle & Arduino sims.","shift")}
+   ${tile("#/lab","🧪","Practice lab","Ohm's law, resistor colors, logic gates, two's complement, shifts, flags, fetch cycle, Arduino, page replacement & Gantt chart sims.","shift")}
    ${tile("#/cards","🃏","Active recall","Flashcards that make you recall first, then spaced by how well you knew it.","cpu")}
    ${tile("#/test?mode=drill","🎯","Drill","Instant feedback and explanation after every answer.","arduino")}
    ${tile("#/test?mode=quiz","📝","Mock quiz","Answers revealed at the end, like a real exam. Optional timer.","twos")}

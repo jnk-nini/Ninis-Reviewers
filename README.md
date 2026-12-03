@@ -10,7 +10,7 @@ Folders are named `<course code>-<subject>`.
 
 | Folder | Course | Subject | Vercel project |
 |---|---|---|---|
-| [`cscn07c-computer-architecture`](cscn07c-computer-architecture) | CSCN07C | Computer Architecture and Organization | `cscn07c-reviewer` |
+| [`cscn07c-computer-architecture`](cscn07c-computer-architecture) | CSCN07C | Computer Architecture and Organization (incl. page replacement and Gantt charts) | `cscn07c-reviewer` |
 | [`cselc01c-cloud-databases`](cselc01c-cloud-databases) | CSELC01C | Cloud Databases and Data Services, Vol 1 & 2 | `cselc01c-clouddb-reviewer` |
 | [`rvan01g-rva`](rvan01g-rva) | RVAN01G | RVA (Midterms): Digital Arts and Technology, Reading Images, Digital Illustration & Typography, Computer Generated Art, Multimedia Art | `rva-midterms-cs301-reviewer` |
 | [`math7-mathematics-q1`](math7-mathematics-q1) | Math 7 | Mathematics 7: percentages, rational numbers, fractions, decimals, roots | `math7-reviewer` |
