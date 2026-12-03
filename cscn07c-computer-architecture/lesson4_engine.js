@@ -155,7 +155,7 @@ const hue = id => (num(id) * 47 + 190) % 360;
 function gantt(res, o){
   o = o || {}; const up = o.upTo === undefined ? res.segs.length : o.upTo, U = o.unit || 28, segs = res.segs.slice(0, up);
   if (!segs.length) return `<div class="tbl l4wrap"><div class="l4g l4g0"><span class="muted small">The chart is empty so far.</span></div></div>`;
-  let h = `<div class="tbl l4wrap"><div class="l4g" role="img" aria-label="Gantt chart">`;
+  let h = `<div class="tbl l4wrap${o.upTo !== undefined ? " l4end" : ""}"><div class="l4g" role="img" aria-label="Gantt chart">`;
   segs.forEach((s, i) => {
     h += `<div class="l4s ${s.id ? "" : "idle"} ${o.cur === i ? "cur" : ""}" style="width:${Math.max(30, (s.e - s.s) * U)}px;--h:${s.id ? hue(s.id) : 0}"><b>${s.id ? s.id : "idle"}</b><i class="a">${s.s}</i>${i === segs.length - 1 ? `<i class="z">${s.e}</i>` : ""}</div>`;
   });

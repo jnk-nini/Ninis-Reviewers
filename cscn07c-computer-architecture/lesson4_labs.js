@@ -11,6 +11,10 @@ const opts = (right, wrong, pool) => { const o = uniq([right, ...wrong]); for (c
 /* timers started by the labs are cleared when you leave the page */
 const TT = []; const prevStop = window.LAB_STOP;
 window.LAB_STOP = () => { prevStop(); while (TT.length){ const t = TT.pop(); clearTimeout(t); clearInterval(t); } };
+/* keep the newest column / block in view: scroll each table or chart sideways to the current step (or to the end while a chart is being built) */
+const follow = root => $$(root, ".l4wrap").forEach(w => { const c = w.querySelector(".cur");
+  if (c){ const a = w.getBoundingClientRect(), b = c.getBoundingClientRect(); w.scrollLeft += (b.left + b.width / 2) - (a.left + a.width / 2); }
+  else if (w.classList.contains("l4end")) w.scrollLeft = w.scrollWidth; });
 const record = (k, pts, n) => { try { if (window.APP_PRACTICE) window.APP_PRACTICE(k, pts, n); } catch(_){} };
 
 /* ===================================================================== generators */
@@ -114,7 +118,7 @@ function pageWatch(body){
     $(body, "#wn").value = String(st.n);
     if (st.refs.length < 2){ $(body, "#wt").innerHTML = ""; $(body, "#wm").className = "l4msg no"; $(body, "#wm").textContent = "Type at least 2 pages in the reference string."; return; }
     const res = S.pageSim(st.algo, st.refs, st.n), len = res.steps.length; st.k = Math.max(0, Math.min(st.k, len));
-    $(body, "#wt").innerHTML = S.pageTable(res, {upTo:st.k, cur:st.k - 1, counters:true});
+    $(body, "#wt").innerHTML = S.pageTable(res, {upTo:st.k, cur:st.k - 1, counters:true}); follow($(body, "#wt"));
     const m = $(body, "#wm"), rule = {FIFO:"FCFS: replace the oldest page.", LRU:"LRU: +1 every step, a hit resets to 0, replace the highest counter.", OPT:"Optimal: replace the page whose next use is the farthest."}[st.algo];
     if (st.k === 0){ m.className = "l4msg"; m.innerHTML = `Press <b>Next ▸</b> to go one reference at a time. <i>${rule}</i>`; }
     else { const s = res.steps[st.k - 1]; m.className = "l4msg " + (s.hit ? "ok" : "no"); m.innerHTML = `<b>#${st.k} · page ${esc(s.ref)}:</b> ${s.why}` + (st.k === len ? `<br><br>${S.pageSummary(res)}` : ""); }
@@ -180,6 +184,7 @@ function pageTry(body){
       <div class="row"><button class="btn pri" id="tnew2">🎲 New problem</button><button class="btn" id="tsame">↻ Same problem again</button></div>`;
   };
   const bind = () => {
+    follow(body);
     $$(body, "#ta button").forEach(b => b.onclick = () => { if (b.dataset.a === "mix") st.mix = true; else { st.mix = false; st.algo = b.dataset.a; } make(); draw(); });
     $$(body, "#tn button").forEach(b => b.onclick = () => { st.n = +b.dataset.n; make(); draw(); });
     $$(body, "#tm button").forEach(b => b.onclick = () => { st.exam = b.dataset.m === "e"; make(); draw(); });
@@ -245,7 +250,7 @@ function ganttWatch(body, cfg){
     if (st.k === 0) h += `<div class="l4msg">Press <b>Next ▸</b> to place the first block.</div>`;
     else { const s = res.segs[st.k - 1]; h += `<div class="l4msg ${s.id ? "ok" : ""}"><b>Block ${st.k}${s.id ? " · " + s.id : ""} (${s.s}–${s.e}):</b> ${s.why}</div>`; }
     if (done) h += `<p class="small l4sum">Finished at time ${res.end}. TAT = CT − AT · WT = TAT − BT · Average WT = ${S.fmt(res.avgWT)} · Average TAT = ${S.fmt(res.avgTAT)}.</p>`;
-    o.innerHTML = h;
+    o.innerHTML = h; follow(o);
     $(body, "#gb").disabled = st.k === 0; $(body, "#gn").disabled = done; $(body, "#gall").disabled = done; if (done) stopAuto();
   };
   $$(body, "#ga button").forEach(b => b.onclick = () => { stopAuto(); st.algo = b.dataset.a; st.procs = exProcs(st.algo); st.q = 2; st.k = 0; rows(); out(); });
@@ -297,6 +302,7 @@ function ganttTry(body, cfg){
       <div class="row"><button class="btn pri" id="tnew2">🎲 New problem</button><button class="btn" id="tsame">↻ Same problem again</button></div>`;
   };
   const bind = () => {
+    follow(body);
     $$(body, "#ta button").forEach(b => b.onclick = () => { st.algo = b.dataset.a; make(); draw(); });
     $$(body, "#tm button").forEach(b => b.onclick = () => { st.exam = b.dataset.m === "e"; make(); draw(); });
     ["#tnew", "#tnew2"].forEach(id => { const b = $(body, id); if (b) b.onclick = () => { make(); draw(); }; });
