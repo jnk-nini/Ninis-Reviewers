@@ -18,6 +18,7 @@ Folders are named `<course code>-<subject>`.
 | [`jpln01g-jose-p-laurel`](jpln01g-jose-p-laurel) | JPLN01G | Dr. Jose P. Laurel, Midterm (same features as the other reviewers: cheat sheet, recall mode, one expand/collapse toggle) | `jpl-midterm-reviewer` |
 | [`cscn13c-software-engineering-2`](cscn13c-software-engineering-2) | CSCN13C | Software Engineering 2: documentation Ch 1–3, methodologies, use case and data flow diagrams | `cscn13c-se2-reviewer` |
 | [`cselc03c-artificial-intelligence`](cselc03c-artificial-intelligence) | CSELC03C | CS Elective 3 (Artificial Intelligence): Prelims and Midterms (fuzzy logic, NLP, expert systems) | `cselc03c-reviewer` |
+| [`cscn13c-reserba-defense`](cscn13c-reserba-defense) | CSCN13C | ReserBa research paper, system and defense (Software Engineering II): notes, all figures and tables, quizzes, mock exam, defense Q&A | `cscn13c-reserba-defense` (not deployed yet) |
 
 ### Deployed but not in this repo yet
 
