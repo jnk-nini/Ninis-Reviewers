@@ -7,8 +7,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const main=$("#main");
 
 /* ---------- saved state ---------- */
-let S={theme:"dark",recall:false,done:{},q:{},cards:{},qa:{},exams:[],last:{}};
+let S={theme:"dark",recall:false,done:{},q:{},cards:{},qa:{},exams:[],last:{},box:{},opt:{},lists:{},order:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+["box","opt","lists","order","last","done","q","cards","qa"].forEach(k=>{if(!S[k]||typeof S[k]!=="object")S[k]={}});if(!Array.isArray(S.exams))S.exams=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- questions pool ---------- */
@@ -25,7 +26,7 @@ const norm=s=>String(s).toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9.%+
 const matches=(input,ans)=>{const n=norm(input);if(!n)return false;return ans.split("|").some(a=>{const x=norm(a);return n===x||(x.length>=3&&n.includes(x)&&n.length<=x.length+14)})};
 
 /* ---------- helpers ---------- */
-const topicName=k=>D.TOPICS[k]?D.TOPICS[k].s:k;
+const topicName=k=>D.TOPICS[k]?D.TOPICS[k].s:((D.XTOPIC&&D.XTOPIC[k])||k);
 const pct=(a,b)=>b?Math.round(100*a/b):0;
 const stats=()=>{let seen=0,right=0,miss=0;POOL.forEach(p=>{const r=S.q[p.id];if(r){seen++;if(r.last)right++;else miss++}});return{seen,right,miss,total:POOL.length}};
 const setTitle=(t,s)=>{$("#ttl").innerHTML=esc(t)+(s?"<small>"+esc(s)+"</small>":"")};
@@ -39,15 +40,18 @@ document.addEventListener("click",e=>{
   const m=e.target.closest(".must");if(m)m.classList.toggle("rv")});
 
 const TABS=[["#/","🏠","Home"],["#/learn","📖","Learn"],["#/visuals","🖼️","Visuals"],["#/drill","🎯","Drill"],["#/def","🎤","Defense"]];
-function drawTabs(r){const on=r.startsWith("/learn")?"#/learn":r.startsWith("/visuals")||r.startsWith("/figs")||r.startsWith("/tables")||r.startsWith("/charts")||r.startsWith("/fig/")?"#/visuals":r.startsWith("/drill")||r.startsWith("/quiz")||r.startsWith("/cards")?"#/drill":r.startsWith("/def")||r.startsWith("/sim")?"#/def":"#/";
+function drawTabs(r){const on=/^\/(learn|cheat|gloss|search|ready)/.test(r)?"#/learn":r.startsWith("/visuals")||r.startsWith("/figs")||r.startsWith("/tables")||r.startsWith("/charts")||r.startsWith("/fig/")?"#/visuals":/^\/(drill|quiz|cards|practice|recall|timeline)/.test(r)?"#/drill":/^\/(def|sim|checker)/.test(r)?"#/def":"#/";
   $("#tabs").innerHTML=TABS.map(t=>`<a href="${t[0]}" class="${t[0]===on?"on":""}"><b>${t[1]}</b>${t[2]}</a>`).join("")}
 
 /* ---------- router ---------- */
 let QZ=null;
+const R={ext:{},S,save,POOL,byId,$,$$,esc,main,setTitle,go,shuffle,matches,norm,pct,topicName,TY,stats,home:()=>home(),startQuiz:(l,o)=>startQuiz(l,o),tblHtml,figBlock,mins:null};
+window.R=R;R.qz=()=>QZ;
 function route(){
   const r=(location.hash||"#/").slice(1)||"/";const p=r.split("/").filter(Boolean);
   drawTabs(r);window.scrollTo(0,0);
   const [a,b]=p;
+  if(a&&R.ext[a])return R.ext[a](p,r);
   if(!a)return home();
   if(a==="learn")return b?lesson(b):learn();
   if(a==="visuals")return visuals();
@@ -91,28 +95,31 @@ function home(){
    <a class="tile" href="#/sim"><div class="ic">⏱️</div><b>Try it</b><small>Conflict checker and fee calculator</small></a>
    <a class="tile" href="#/quiz/mistakes"><div class="ic">🔁</div><b>Redo mistakes</b><small>${st.miss} waiting</small></a>
   </div>
+  ${R.homeExtra?R.homeExtra():""}
   <p class="small mut c" style="margin-top:18px">Tip: 🙈 on top hides the key words so you must recall them. Tap a hidden word to peek.</p>`;
 }
 
 /* ---------- LEARN ---------- */
 function learn(){
   setTitle("Learn","Notes with must-know lists");
-  main.innerHTML=`<h1>Lessons</h1>`+Object.keys(D.TOPICS).map(k=>{const t=D.TOPICS[k];return `<a class="tile" href="#/learn/${k}" style="margin:10px 0;display:flex;gap:12px;align-items:center"><span class="ic">${t.i}</span><span style="flex:1"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></span><span>${S.done[k]?"✅":"›"}</span></a>`}).join("")+
+  main.innerHTML=`<h1>Lessons</h1>${R.learnExtra?R.learnExtra():""}`+Object.keys(D.TOPICS).map(k=>{const t=D.TOPICS[k];return `<a class="tile" href="#/learn/${k}" style="margin:10px 0;display:flex;gap:12px;align-items:center"><span class="ic">${t.i}</span><span style="flex:1"><b>${esc(t.n)}</b><small>${esc(t.d)}</small></span><span>${S.done[k]?"✅":"›"}</span></a>`}).join("")+
   `<div class="card flat"><b>Not sure where to start?</b><p class="small mut">Read A → B → C → D → E in order (that is the paper). Then F, G, H. J is for “show me in the code”.</p></div>`;
 }
 function lesson(k){
   const t=D.TOPICS[k],L=D.LESSONS[k];if(!t||!L)return learn();
+  const want=+((location.hash.split("/")[3])||-1);S.last.lesson=k;save();
   setTitle(t.s,t.n);
   const keys=Object.keys(D.TOPICS),i=keys.indexOf(k);
-  main.innerHTML=`<h1>${t.i} ${esc(t.n)}</h1><div class="row"><button class="btn sm" id="openAll">Expand all</button><button class="btn sm" id="closeAll">Collapse all</button></div>`+
-  L.map((s,j)=>`<details class="sec" ${j===0?"open":""}><summary>${esc(s.h)}</summary><div class="body">${s.html}
+  main.innerHTML=`<h1>${t.i} ${esc(t.n)}</h1><div class="row"><button class="btn sm" id="openAll">Expand all</button><a class="btn sm" href="#/search">🔎 Search notes</a></div>`+
+  L.map((s,j)=>`<details class="sec" id="s${j}" ${j===0||j===want?"open":""}><summary>${esc(s.h)}</summary><div class="body">${s.html}
    ${(s.figs||[]).map(figBlock).join("")}${(s.tbls||[]).map(tblBlock).join("")}${s.chart?`<div class="note">📈 See the charts: <a href="#/charts">Charts</a></div>`:""}
    ${s.must?`<div class="must"><h4>✅ Must-know</h4><ul>${s.must.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></div>`:""}</div></details>`).join("")+
-  `<div class="row" style="margin-top:14px"><button class="btn pri" id="done">${S.done[k]?"✅ Marked as read":"Mark lesson as read"}</button><a class="btn" href="#/quiz/topic/${k}">Quiz this topic</a></div>
+  `<div class="row" style="margin-top:14px"><button class="btn pri" id="done">${S.done[k]?"✅ Marked as read":"Mark lesson as studied"}</button><a class="btn" href="#/quiz/topic/${k}">Quiz this topic</a><button class="btn" id="qd">⚡ Quick drill (10)</button></div>
    <div class="row" style="margin-top:10px">${i>0?`<a class="btn" href="#/learn/${keys[i-1]}">‹ Prev</a>`:""}${i<keys.length-1?`<a class="btn" href="#/learn/${keys[i+1]}" style="margin-left:auto">Next ›</a>`:""}</div>`;
-  $("#openAll").onclick=()=>$$("details.sec").forEach(d=>d.open=true);
-  $("#closeAll").onclick=()=>$$("details.sec").forEach(d=>d.open=false);
-  $("#done").onclick=e=>{S.done[k]=!S.done[k];save();e.target.textContent=S.done[k]?"✅ Marked as read":"Mark lesson as read"};
+  let allOpen=false;$("#openAll").onclick=e=>{allOpen=!allOpen;$$("details.sec").forEach(d=>d.open=allOpen);e.target.textContent=allOpen?"Collapse all":"Expand all"};
+  $("#qd").onclick=()=>{const p=shuffle(POOL.filter(x=>x.t===k)).slice(0,10);if(p.length)startQuiz(p,{name:"Quick drill"})};
+  if(want>=0)setTimeout(()=>{const e=$("#s"+want);if(e)e.scrollIntoView()},60);
+  $("#done").onclick=e=>{S.done[k]=!S.done[k];save();e.target.textContent=S.done[k]?"✅ Studied":"Mark lesson as studied"};
   bindZoom();
 }
 function figBlock(n){const f=D.FIGS[n-1];return `<div class="figcard"><img src="img/fig${n}.webp" alt="Figure ${n}" loading="lazy" data-zoom="${n}"><div class="cap"><b>Figure ${n}. ${esc(f.t)}</b><span class="small mut">Tap the picture to zoom · paper p. ${f.p} · <a href="#/fig/${n}">what to say</a></span></div></div>`}
@@ -221,7 +228,7 @@ function drill(){
   <a class="tile" href="#/cards/gl"><div class="ic">🃏</div><b>Glossary cards</b><small>${D.GL.length} terms</small></a>
   <a class="tile" href="#/cards/num"><div class="ic">🔢</div><b>Number cards</b><small>${D.NUM.length} facts</small></a>
   <a class="tile" href="#/def/panel"><div class="ic">🎤</div><b>Panel mode</b><small>Defense questions</small></a></div>
-  <div class="card"><h3>Your question bank</h3><div class="small">${Object.keys(TY).map(t=>`${TY[t]}: <b>${POOL.filter(p=>p.ty===t).length}</b>`).join(" · ")} · Total <b>${POOL.length}</b></div>
+  ${R.drillExtra?R.drillExtra():""}<div class="card"><h3>Your question bank</h3><div class="small">${Object.keys(TY).map(t=>`${TY[t]}: <b>${POOL.filter(p=>p.ty===t).length}</b>`).join(" · ")} · Total <b>${POOL.length}</b></div>
   <div class="small mut" style="margin-top:6px">Every question has a clue and an explanation.</div></div>
   ${S.exams.length?`<div class="card"><h3>Mock exam history</h3>${S.exams.slice(-6).reverse().map(e=>`<div class="kv"><span>${new Date(e.d).toLocaleDateString()}</span><b>${e.s}/${e.n} (${pct(e.s,e.n)}%)</b></div>`).join("")}</div>`:""}`;
 }
@@ -241,7 +248,7 @@ function quizBuild(){
   $("#go").onclick=()=>{const p=shuffle(pool());if(!p.length)return;startQuiz(p.slice(0,QB.n||p.length),{name:"Practice"})};
 }
 // routes: #/quiz/exam, #/quiz/mistakes, #/quiz/topic/<k> are handled before the builder
-function startQuiz(list,o){QZ={list,i:0,right:0,res:[],o:o||{},t0:Date.now()};go("#/quiz/run")}
+function startQuiz(list,o){if(R.prep)list=R.prep(list,o||{});QZ={list,i:0,right:0,res:[],o:o||{},t0:Date.now()};go("#/quiz/run")}
 function quizRun(){
   if(!QZ)return go("#/quiz");
   if(QZ.i>=QZ.list.length)return go("#/quiz/end");
@@ -257,6 +264,7 @@ function quizRun(){
   ${exam?"":`<button class="btn sm" id="clueB">💡 Clue</button><div class="clue small" id="clue" style="margin:6px 0"></div>`}
   <div id="body">${body}</div><div id="fb"></div></div>`;
   if(!exam)$("#clueB").onclick=()=>{$("#clue").textContent="💡 "+p.clue};
+  if(R.afterQ)R.afterQ(p);
   const finish=(ok,given)=>{
     const rec=S.q[p.id]||{c:0,w:0};ok?rec.c++:rec.w++;rec.last=ok?1:0;S.q[p.id]=rec;save();
     QZ.res.push({p,ok,given});if(ok)QZ.right++;
@@ -270,19 +278,19 @@ function quizRun(){
   if(p.ty==="mc")$$(".opt").forEach(b=>b.onclick=()=>{const ok=b.dataset.o===p.a;$$(".opt").forEach(x=>{x.disabled=true;if(x.dataset.o===p.a)x.classList.add("ok")});if(!ok)b.classList.add("no");finish(ok,b.dataset.o)});
   else if(p.ty==="tf")$$(".opt").forEach(b=>b.onclick=()=>{const v=b.dataset.o==="true",ok=v===p.a;$$(".opt").forEach(x=>{x.disabled=true;if((x.dataset.o==="true")===p.a)x.classList.add("ok")});if(!ok)b.classList.add("no");finish(ok,v)});
   else{const lock=()=>{$("#ans").disabled=true;$("#chk").disabled=true;$("#giveup").disabled=true};
-    $("#chk").onclick=()=>{const v=$("#ans").value;lock();finish(matches(v,p.a),v)};
+    $("#chk").onclick=()=>{const v=$("#ans").value;lock();finish(p.strict?p.a.split("|").some(a=>norm(a)===norm(v)):matches(v,p.a),v)};
     $("#giveup").onclick=()=>{lock();finish(false,"")};
     $("#ans").addEventListener("keydown",e=>{if(e.key==="Enter"&&!$("#ans").disabled)$("#chk").click()});setTimeout(()=>{try{$("#ans").focus({preventScroll:true})}catch(e){}},50)}
 }
 function quizEnd(){
-  if(!QZ)return go("#/quiz");
+  if(!QZ)return go("#/quiz");if(R.stop)R.stop();
   const n=QZ.list.length,s=QZ.right,wrong=QZ.res.filter(r=>!r.ok);
   setTitle("Results",QZ.o.name);
   if(QZ.o.exam){S.exams.push({s,n,d:Date.now()});save()}
   const byT={};QZ.res.forEach(r=>{const t=r.p.t;(byT[t]=byT[t]||{r:0,n:0});byT[t].n++;if(r.ok)byT[t].r++});
   const mins=Math.round((Date.now()-QZ.t0)/60000);
   main.innerHTML=`<div class="card c"><div class="score">${s}/${n}</div><div>${pct(s,n)}% · ${mins} min</div><p>${pct(s,n)>=90?"🔥 Defense-ready on this set.":pct(s,n)>=75?"👍 Good. Redo the misses.":"Keep going. Read the lesson, then try again."}</p></div>
-  <div class="card"><h3>By topic</h3>${Object.keys(byT).map(t=>`<div class="kv"><span>${esc(D.TOPICS[t]?D.TOPICS[t].n:t)}</span><b>${byT[t].r}/${byT[t].n}</b></div>`).join("")}</div>
+  <div class="card"><h3>By topic</h3>${Object.keys(byT).map(t=>`<div class="kv"><span>${esc(D.TOPICS[t]?D.TOPICS[t].n:topicName(t))}</span><b>${byT[t].r}/${byT[t].n}</b></div>`).join("")}</div>
   <div class="row"><button class="btn pri" id="redo" ${wrong.length?"":"disabled"}>🔁 Redo ${wrong.length} missed</button><a class="btn" href="#/quiz">New practice</a><a class="btn" href="#/quiz/exam">Another exam</a></div>
   ${wrong.length?`<h3 style="margin-top:16px">What you missed</h3>`+wrong.map(r=>`<div class="card flat"><div class="small mut">${TY[r.p.ty]} · ${esc(topicName(r.p.t))}</div><div><b>${esc(r.p.q)}</b></div><div class="small">Answer: <b>${esc(r.p.ty==="tf"?(r.p.a?"True":"False"):r.p.ty==="mc"?r.p.a:r.p.a.split("|")[0])}</b></div><div class="small mut">${esc(r.p.ex)}</div></div>`).join(""):""}`;
   $("#redo").onclick=()=>startQuiz(shuffle(wrong.map(r=>r.p)),{name:"Redo mistakes"});
@@ -302,6 +310,7 @@ function defHub(){
   <a class="tile" href="#/def/slides"><div class="ic">🧑‍🏫</div><b>12 Slides</b><small>What to say, slide by slide</small></a>
   <a class="tile" href="#/def/qa"><div class="ic">❓</div><b>Q&amp;A bank</b><small>${D.QA.length} questions · ${qaOk} nailed</small></a>
   <a class="tile" href="#/sim"><div class="ic">⏱️</div><b>Try it live</b><small>Conflict checker + fee calculator for a demo</small></a></div>
+  <a class="tile hot" href="#/checker" style="margin:10px 0;display:block"><b>🧪 Step-by-step request checker</b><small>Walk a request through the six checks in order</small></a>
   <div class="card"><h3>Golden rules for the defense</h3><ol class="small">
   <li><b>The database decides. The screen only previews.</b></li>
   <li>Say the limits yourself: no user acceptance rating, no task times, sample data, n = 26 purposive, PostgreSQL 16 tests.</li>
@@ -358,7 +367,7 @@ const PRESETS=[
  ["T06 Back-to-back, buffer 0",0,"10:00","14:00","14:00","16:00"],["T07 Back-to-back, buffer 60",60,"10:00","14:00","14:00","16:00"],["T08 Starts 30 min after end, buffer 60",60,"10:00","14:00","14:30","16:30"],["T09 Starts exactly one buffer after end",60,"10:00","14:00","15:00","17:00"],
  ["T10 Ends 30 min before existing starts",60,"10:00","14:00","08:00","09:30"],["T11 Ends exactly one buffer before",60,"10:00","14:00","08:00","09:00"],["T19 Starts before opening",60,"10:00","14:00","07:00","09:00"],["T20 Ends after closing",60,"10:00","14:00","21:00","23:00"],["T21 End equal to start",60,"10:00","14:00","16:00","16:00"]];
 const mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
-const hm=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+":"+String(mm).padStart(2,"0")+(h<12?" AM":" PM")};
+R.mins=mins;const hm=R.hm=m=>{const h=Math.floor(m/60)%24,mm=m%60;return (h%12||12)+":"+String(mm).padStart(2,"0")+(h<12?" AM":" PM")};
 function sim(){
   setTitle("Try it","Conflict checker · fee calculator");
   main.innerHTML=`<h1>Conflict checker</h1><p class="small mut">Same logic as Equation 2 and the database rules (clubhouse, hours 8:00 AM – 10:00 PM). Pick a test case or type your own times.</p>
@@ -413,6 +422,7 @@ window.removeEventListener("hashchange",route);
 addEventListener("hashchange",()=>{if(!route2())route()});
 
 /* ---------- boot ---------- */
+if(D.MORE)D.MORE(R);
 applyTheme();
 if(!route2())route();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
